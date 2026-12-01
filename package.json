@@ -16,9 +16,9 @@
     "gatsby-transformer-sharp": "^5.16.0",
     "gatsby-transformer-yaml": "^5.16.0",
     "prop-types": "^15.8.1",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "sass": "^1.105.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sass": "^1.108.2"
   },
   "keywords": [
     "ibex35",
@@ -38,9 +38,9 @@
     "photo": "node scripts/add-company-photo.js"
   },
   "devDependencies": {
-    "js-yaml": "^5.4.3",
-    "prettier": "^3.9.10",
-    "sass-migrator": "^2.6.1"
+    "js-yaml": "^5.5.0",
+    "prettier": "^3.10.1",
+    "sass-migrator": "^2.7.0"
   },
   "repository": {
     "type": "git",
