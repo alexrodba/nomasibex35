@@ -15,7 +15,7 @@ const Layout = ({ children, locale = DEFAULT_LOCALE, alternates }) => {
   const [isMenuVisible, setIsMenuVisible] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const menuButtonRef = useRef(null)
-  const wasMenuDismissedRef = useRef(false)
+  const wasMenuVisibleRef = useRef(false)
 
   useEffect(() => {
     // Let the first paint happen with the "is-loading" class so the banner
@@ -26,17 +26,14 @@ const Layout = ({ children, locale = DEFAULT_LOCALE, alternates }) => {
 
   useEffect(() => {
     // Only possible once the page behind the menu is no longer inert.
-    if (isMenuVisible || !wasMenuDismissedRef.current) return
-    wasMenuDismissedRef.current = false
-    menuButtonRef.current.focus()
+    if (wasMenuVisibleRef.current && !isMenuVisible) {
+      menuButtonRef.current.focus()
+    }
+    wasMenuVisibleRef.current = isMenuVisible
   }, [isMenuVisible])
 
   const openMenu = () => setIsMenuVisible(true)
-  const closeMenu = () => setIsMenuVisible(false)
-  const dismissMenu = useCallback(() => {
-    wasMenuDismissedRef.current = true
-    setIsMenuVisible(false)
-  }, [])
+  const closeMenu = useCallback(() => setIsMenuVisible(false), [])
 
   return (
     <div
@@ -60,12 +57,7 @@ const Layout = ({ children, locale = DEFAULT_LOCALE, alternates }) => {
         </main>
         <Footer locale={locale} />
       </div>
-      <Menu
-        locale={locale}
-        isVisible={isMenuVisible}
-        onNavigate={closeMenu}
-        onDismiss={dismissMenu}
-      />
+      <Menu locale={locale} isVisible={isMenuVisible} onClose={closeMenu} />
     </div>
   )
 }

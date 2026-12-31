@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { graphql, Link, useStaticQuery } from 'gatsby'
 import { getDictionary, localizePath, pick } from '../i18n'
 
-const Menu = ({ locale, isVisible, onNavigate, onDismiss }) => {
+const Menu = ({ locale, isVisible, onClose }) => {
   const closeButtonRef = useRef(null)
   const t = getDictionary(locale)
   const data = useStaticQuery(graphql`
@@ -36,12 +36,12 @@ const Menu = ({ locale, isVisible, onNavigate, onDismiss }) => {
   useEffect(() => {
     if (!isVisible) return undefined
     closeButtonRef.current.focus()
-    const dismissOnEscape = (e) => {
-      if (e.key === 'Escape') onDismiss()
+    const closeOnEscape = (e) => {
+      if (e.key === 'Escape') onClose()
     }
-    document.addEventListener('keydown', dismissOnEscape)
-    return () => document.removeEventListener('keydown', dismissOnEscape)
-  }, [isVisible, onDismiss])
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [isVisible, onClose])
 
   return (
     <nav id="menu" aria-label={t.nav.menu} aria-hidden={!isVisible}>
@@ -49,7 +49,7 @@ const Menu = ({ locale, isVisible, onNavigate, onDismiss }) => {
         <ul className="links">
           {items.map(([to, label]) => (
             <li key={to}>
-              <Link onClick={onNavigate} to={to}>
+              <Link onClick={onClose} to={to}>
                 {label}
               </Link>
             </li>
@@ -60,7 +60,7 @@ const Menu = ({ locale, isVisible, onNavigate, onDismiss }) => {
         type="button"
         className="close"
         ref={closeButtonRef}
-        onClick={onDismiss}
+        onClick={onClose}
       >
         {t.nav.close}
       </button>
@@ -71,8 +71,7 @@ const Menu = ({ locale, isVisible, onNavigate, onDismiss }) => {
 Menu.propTypes = {
   locale: PropTypes.string.isRequired,
   isVisible: PropTypes.bool.isRequired,
-  onNavigate: PropTypes.func.isRequired,
-  onDismiss: PropTypes.func.isRequired,
+  onClose: PropTypes.func.isRequired,
 }
 
 export default Menu

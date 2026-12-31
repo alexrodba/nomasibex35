@@ -36,7 +36,7 @@ paths:
 
 ## Search engines and assistants
 
-- Each page has one JSON-LD `@graph`, built in `src/lib/structured-data.js`. Add to that graph instead of adding a second script.
+- Each page that search engines may index has one JSON-LD `@graph`, built in `src/lib/structured-data.js`. Add to that graph instead of adding a second script.
 - `llms.txt` exists in both languages and is built from the published texts. Never write claims by hand in it.
 
 ## Styles
