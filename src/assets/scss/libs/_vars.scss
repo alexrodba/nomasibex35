@@ -1,3 +1,8 @@
+@use "sass:color";
+
+// Colours the palette derives others from.
+	$highlight: #9bf1ff;
+
 // Misc.
 	$misc: (
 		z-index-base:		10000
@@ -35,9 +40,11 @@
 		fg:					#ffffff,
 		fg-bold:			#ffffff,
 		fg-light:			rgba(244,244,255,0.2),
+		fg-muted:			rgba(244,244,255,0.7),
 		border:				rgba(212,212,255,0.1),
 		border-bg:			rgba(212,212,255,0.035),
-		highlight:			#9bf1ff,
+		highlight:			$highlight,
+		highlight-active:	color.adjust(color.adjust($highlight, $lightness: -15%), $saturation: -5%),
 		accent1:			#6fc3df,
 		accent2:			#8d82c4,
 		accent3:			#ec8d81,

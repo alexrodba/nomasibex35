@@ -1,6 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { trackEvent } from '../lib/analytics'
+import { isApprovedReferral } from '../lib/referrals'
 import { withUtm } from '../lib/utm'
 import { getDictionary } from '../i18n'
 
@@ -19,9 +20,7 @@ const AffiliateLink = ({
   children,
 }) => {
   const t = getDictionary(locale)
-  const isAffiliate = Boolean(
-    referral && referral.status === 'approved' && referral.url
-  )
+  const isAffiliate = isApprovedReferral(referral)
   const url = isAffiliate
     ? referral.url
     : withUtm(href, { campaign: sector, page, placement: 'cta', locale })

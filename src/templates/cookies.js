@@ -1,7 +1,7 @@
 import React from 'react'
 import Layout from '../components/layout'
 import Seo from '../components/Seo'
-import { CONSENT_KEY, DENIED, storeConsent } from '../lib/analytics'
+import { clearConsent, DENIED, storeConsent } from '../lib/analytics'
 import { getDictionary } from '../i18n'
 
 const CookiesPage = ({ pageContext }) => {
@@ -35,11 +35,7 @@ const CookiesPage = ({ pageContext }) => {
                   type="button"
                   className="button"
                   onClick={() => {
-                    try {
-                      window.localStorage.removeItem(CONSENT_KEY)
-                    } catch (e) {
-                      // ignore
-                    }
+                    clearConsent()
                     window.location.reload()
                   }}
                 >

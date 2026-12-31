@@ -17,7 +17,7 @@
 
 			li {
 				border-left: solid 1px functions.palette(border);
-				color: rgba(244, 244, 255, 0.7);
+				color: functions.palette(fg-muted);
 				display: inline-block;
 				line-height: 1;
 				margin-left: 1em;

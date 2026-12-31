@@ -1,7 +1,5 @@
 const ca = {
-  code: 'ca',
   ogLocale: 'ca_ES',
-  name: 'Català',
   short: 'CA',
   switchTo: 'Castellano',
   slugs: {
@@ -18,6 +16,7 @@ const ca = {
     menu: 'Menú',
     close: 'Tanca',
     languageLabel: 'Idioma',
+    skipToContent: 'Salta al contingut',
   },
   home: {
     title: 'No més IBEX 35',
@@ -37,7 +36,6 @@ const ca = {
       'Encara no tenim alternatives verificades per a aquest sector. Si coneixes una empresa que hi encaixi, proposa-la i la revisarem.',
     suggest: 'Suggerir una empresa',
     signup: "Dona't d'alta",
-    visit: 'Anar al web',
     affiliate: "enllaç d'afiliat",
     affiliateTitle:
       "Si contractes a través d'aquest enllaç, No Más IBEX 35 rep una comissió però a tu no et costa ni un cèntim més.",
@@ -46,6 +44,7 @@ const ca = {
     verified: 'Revisat',
     warning: 'Atenció',
     photo: 'Foto',
+    tagsLabel: 'Etiquetes',
     disclaimer:
       "La informació de cada empresa surt de fonts públiques i es va revisar en la data indicada a la seva fitxa. Pot haver canviat: comprova-la al web de l'empresa abans de contractar. Això no és assessorament financer ni legal.",
   },
@@ -59,16 +58,6 @@ const ca = {
     multinacional: 'Multinacional',
     afiliado: "Enllaç d'afiliat",
     publica: 'Empresa pública',
-  },
-  ownership: {
-    cooperativa: 'Cooperativa',
-    pyme: 'Pime',
-    mutua: 'Mútua',
-    fundacion: 'Fundació',
-    multinacional: 'Multinacional',
-    publica: 'Empresa pública',
-    privada: 'Empresa privada',
-    asociacion: 'Associació',
   },
   directory: {
     title: 'Totes les empreses',

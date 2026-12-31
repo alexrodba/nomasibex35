@@ -116,7 +116,6 @@
 
     &.is-transitioning {
       @include skel.vendor('transform', 'scale(0.95)');
-      // @include vendor('filter', 'blur(0.5em)');
       opacity: 0;
     }
 

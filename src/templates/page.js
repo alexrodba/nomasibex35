@@ -14,6 +14,8 @@ const MarkdownPage = ({ data, pageContext }) => {
             <header className="major">
               <h1>{frontmatter.title}</h1>
             </header>
+            {/* Built from the Markdown files of this repository, never from visitors' input. */}
+            {/* eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml */}
             <div dangerouslySetInnerHTML={{ __html: html }} />
           </div>
         </section>

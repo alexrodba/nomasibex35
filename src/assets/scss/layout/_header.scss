@@ -62,7 +62,7 @@
 
 			&:active {
 				strong {
-					background-color: color.adjust(color.adjust(functions.palette(highlight), $lightness: -15%), $saturation: -5%);
+					background-color: functions.palette(highlight-active);
 				}
 			}
 		}
@@ -74,7 +74,13 @@
 			height: inherit;
 			line-height: inherit;
 
-			a {
+			button {
+				@include mixins.unstyled-button;
+				text-align: left;
+				text-transform: inherit;
+			}
+
+			a, button {
 				border: 0;
 				display: block;
 				font-size: 0.8em;
@@ -158,7 +164,7 @@
 
 		@include skel.breakpoint(xlarge) {
 			nav {
-				a {
+				a, button {
 					&.menu-link {
 						padding-right: 3.75em !important;
 
@@ -172,7 +178,7 @@
 
 		@include skel.breakpoint(large) {
 			nav {
-				a {
+				a, button {
 					&.menu-link {
 						padding-right: 4em !important;
 
@@ -193,7 +199,7 @@
 			}
 
 			nav {
-				a {
+				a, button {
 					padding: 0 0.5em;
 
 					&:last-child {
@@ -227,7 +233,7 @@
 			}
 
 			nav {
-				a {
+				a, button {
 					&.menu-link {
 						overflow: hidden;
 						padding-right: 0 !important;

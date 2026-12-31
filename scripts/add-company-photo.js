@@ -32,14 +32,14 @@ async function json(url) {
 async function fromCommons(title) {
   const data = await json(
     'https://commons.wikimedia.org/w/api.php?' +
-      new URLSearchParams({
-        action: 'query',
-        format: 'json',
-        titles: title,
-        prop: 'imageinfo',
-        iiprop: 'url|extmetadata',
-        iiurlwidth: '1200',
-      })
+    new URLSearchParams({
+      action: 'query',
+      format: 'json',
+      titles: title,
+      prop: 'imageinfo',
+      iiprop: 'url|extmetadata',
+      iiurlwidth: '1200',
+    })
   )
   const page = Object.values(data.query.pages)[0]
   if (!page.imageinfo) throw new Error(`Not found on Commons: ${title}`)

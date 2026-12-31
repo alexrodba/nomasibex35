@@ -1,0 +1,72 @@
+@use '../libs/functions';
+
+/* Keyboard focus, skip link, reduced motion */
+
+	:focus-visible {
+		outline: solid 3px functions.palette(highlight);
+		outline-offset: 3px;
+	}
+
+	// These sit on photos and light tints, where the outline alone gets lost.
+	#header a:focus-visible,
+	#header button:focus-visible,
+	.tiles h2 a:focus-visible {
+		background-color: functions.palette(bg);
+		outline-offset: -3px;
+	}
+
+	.tiles h2 a:focus-visible {
+		outline-offset: 0;
+	}
+
+	// Receives the focus from the skip link and is not a control.
+	#content:focus-visible {
+		outline: none;
+	}
+
+	.skip-link {
+		background-color: functions.palette(bg);
+		border: 0;
+		font-weight: functions.font(weight-bold);
+		left: 1em;
+		padding: 0.5em 1em;
+		position: fixed;
+		top: 1em;
+		z-index: functions.misc(z-index-base) + 3;
+
+		&:not(:focus) {
+			clip-path: inset(50%);
+			height: 1px;
+			overflow: hidden;
+			padding: 0;
+			white-space: nowrap;
+			width: 1px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		// Fades stay. Anything that moves, blurs or scrolls apart does not.
+		#banner {
+			background-attachment: scroll;
+
+			> .inner {
+				filter: none !important;
+				transform: none !important;
+				transition-property: opacity;
+			}
+		}
+
+		.tiles article {
+			transition-property: opacity;
+		}
+
+		#menu,
+		#menu .inner {
+			transform: none;
+			transition-property: opacity, visibility;
+		}
+
+		.body.is-menu-visible #menu {
+			transition-duration: functions.duration(menu), 0s;
+		}
+	}

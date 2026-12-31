@@ -1,6 +1,7 @@
 import React from 'react'
 import { graphql, useStaticQuery } from 'gatsby'
 import { DEFAULT_LOCALE, getDictionary } from '../i18n'
+import { buildPageGraph, serializeJsonLd } from '../lib/structured-data'
 
 const Seo = ({
   title,
@@ -10,8 +11,8 @@ const Seo = ({
   alternates,
   image,
   preloadImage,
-  jsonLd,
-  children,
+  mainEntity,
+  isIndexable = true,
 }) => {
   const { site } = useStaticQuery(graphql`
     query SeoQuery {
@@ -19,6 +20,7 @@ const Seo = ({
         siteMetadata {
           title
           siteUrl
+          repository
         }
       }
     }
@@ -45,12 +47,12 @@ const Seo = ({
         />
       )}
       {alternates &&
-        Object.entries(alternates).map(([lang, p]) => (
+        Object.entries(alternates).map(([lang, alternatePath]) => (
           <link
             key={lang}
             rel="alternate"
             hrefLang={lang}
-            href={`${meta.siteUrl}${p}`}
+            href={`${meta.siteUrl}${alternatePath}`}
           />
         ))}
       {alternates && alternates[DEFAULT_LOCALE] && (
@@ -72,10 +74,24 @@ const Seo = ({
       <meta property="og:image:alt" content={fullTitle} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:image" content={imageUrl} />
-      {jsonLd && (
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      {isIndexable ? (
+        <script type="application/ld+json">
+          {serializeJsonLd(
+            buildPageGraph({
+              siteUrl: meta.siteUrl,
+              siteDescription: t.seo.description,
+              repository: meta.repository,
+              url,
+              title: fullTitle,
+              description: desc,
+              locale,
+              mainEntity,
+            })
+          )}
+        </script>
+      ) : (
+        <meta name="robots" content="noindex" />
       )}
-      {children}
     </>
   )
 }

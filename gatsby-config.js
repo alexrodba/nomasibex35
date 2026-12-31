@@ -49,7 +49,17 @@ module.exports = {
     {
       resolve: 'gatsby-plugin-sitemap',
       options: {
-        excludes: ['/offline-plugin-app-shell-fallback/'],
+        // The redirects from the 2020 URLs, which are not meant to be indexed.
+        excludes: [
+          '/energy/',
+          '/banking/',
+          '/telcos/',
+          '/realestate/',
+          '/services/',
+          '/consumer/',
+          '/tourism/',
+          '/others/',
+        ],
       },
     },
   ],

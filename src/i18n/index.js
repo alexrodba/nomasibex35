@@ -1,5 +1,7 @@
-import es from './es'
-import ca from './ca'
+// Explicit extensions, and a package.json that marks this folder as ES modules,
+// because gatsby-node.js loads it straight from Node, without a bundler.
+import es from './es.js'
+import ca from './ca.js'
 
 export const DEFAULT_LOCALE = 'es'
 export const LOCALES = ['es', 'ca']
@@ -21,9 +23,9 @@ export function otherLocale(locale) {
 }
 
 /** Pick the string for a locale out of a {es, ca} object. */
-export function pick(obj, locale) {
-  if (!obj) return ''
-  return obj[locale] || obj[DEFAULT_LOCALE] || ''
+export function pick(localizedText, locale) {
+  if (!localizedText) return ''
+  return localizedText[locale] || localizedText[DEFAULT_LOCALE] || ''
 }
 
 export const REPO = 'https://github.com/alexrodba/nomasibex35'

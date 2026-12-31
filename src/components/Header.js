@@ -3,9 +3,16 @@ import PropTypes from 'prop-types'
 import { Link } from 'gatsby'
 import { getDictionary, localizePath, otherLocale } from '../i18n'
 
-const Header = ({ locale, alternates, onToggleMenu }) => {
+const Header = ({
+  locale,
+  alternates,
+  isMenuVisible,
+  onOpenMenu,
+  menuButtonRef,
+}) => {
   const t = getDictionary(locale)
   const other = otherLocale(locale)
+  const otherShortName = getDictionary(other).short
   const otherPath =
     (alternates && alternates[other]) || localizePath(other, '/')
   return (
@@ -20,23 +27,21 @@ const Header = ({ locale, alternates, onToggleMenu }) => {
           className="lang-switch"
           hrefLang={other}
           lang={other}
-          aria-label={`${t.nav.languageLabel}: ${t.switchTo}`}
+          aria-label={`${otherShortName}, ${t.nav.languageLabel}: ${t.switchTo}`}
           title={t.switchTo}
         >
-          {getDictionary(other).short}
+          {otherShortName}
         </Link>
-        <a
+        <button
+          type="button"
           className="menu-link"
-          href="#menu"
-          role="button"
+          ref={menuButtonRef}
           aria-controls="menu"
-          onClick={(e) => {
-            e.preventDefault()
-            onToggleMenu()
-          }}
+          aria-expanded={isMenuVisible}
+          onClick={onOpenMenu}
         >
           {t.nav.menu}
-        </a>
+        </button>
       </nav>
     </header>
   )
@@ -45,7 +50,9 @@ const Header = ({ locale, alternates, onToggleMenu }) => {
 Header.propTypes = {
   locale: PropTypes.string.isRequired,
   alternates: PropTypes.object,
-  onToggleMenu: PropTypes.func.isRequired,
+  isMenuVisible: PropTypes.bool.isRequired,
+  onOpenMenu: PropTypes.func.isRequired,
+  menuButtonRef: PropTypes.object.isRequired,
 }
 
 export default Header

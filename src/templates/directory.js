@@ -6,19 +6,52 @@ import bannerWebp from '../assets/images/banner.webp'
 import CompanyCard from '../components/CompanyCard'
 import Disclaimer from '../components/Disclaimer'
 import { getDictionary, localizePath, pick } from '../i18n'
+import { findReferral } from '../lib/referrals'
+
+const TagFilter = ({ tags, selectedTag, onSelect, locale }) => {
+  const t = getDictionary(locale)
+  return (
+    <div className="filter" role="group" aria-label={t.directory.filter}>
+      <span className="filter-label">{t.directory.filter}:</span>
+      <ul className="tags">
+        <li>
+          <button
+            type="button"
+            className={`tag ${selectedTag === '' ? 'is-active' : ''}`}
+            onClick={() => onSelect('')}
+            aria-pressed={selectedTag === ''}
+          >
+            {t.directory.all}
+          </button>
+        </li>
+        {tags.map((tag) => (
+          <li key={tag}>
+            <button
+              type="button"
+              className={`tag tag-${tag} ${selectedTag === tag ? 'is-active' : ''}`}
+              onClick={() => onSelect(tag)}
+              aria-pressed={selectedTag === tag}
+            >
+              {t.tags[tag] || tag}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 const DirectoryPage = ({ data, pageContext }) => {
   const { locale, alternates } = pageContext
   const t = getDictionary(locale)
-  const [tag, setTag] = useState('')
+  const [selectedTag, setSelectedTag] = useState('')
   const sectors = data.allSectorsYaml.nodes
   const companies = data.allCompaniesYaml.nodes
-  const referrals = Object.fromEntries(
-    data.allReferralsYaml.nodes.map((r) => [r.key, r])
-  )
-  const tags = Array.from(new Set(companies.flatMap((c) => c.tags))).sort()
-  const visible = tag
-    ? companies.filter((c) => c.tags.includes(tag))
+  const tags = Array.from(
+    new Set(companies.flatMap((company) => company.tags))
+  ).sort()
+  const visibleCompanies = selectedTag
+    ? companies.filter((company) => company.tags.includes(selectedTag))
     : companies
 
   return (
@@ -38,63 +71,43 @@ const DirectoryPage = ({ data, pageContext }) => {
         <section id="one">
           <div className="inner">
             <p>{t.directory.intro}</p>
-            <div
-              className="filter"
-              role="group"
-              aria-label={t.directory.filter}
-            >
-              <span className="filter-label">{t.directory.filter}:</span>
-              <ul className="tags">
-                <li>
-                  <button
-                    type="button"
-                    className={`tag ${tag === '' ? 'is-active' : ''}`}
-                    onClick={() => setTag('')}
-                    aria-pressed={tag === ''}
-                  >
-                    {t.directory.all}
-                  </button>
-                </li>
-                {tags.map((x) => (
-                  <li key={x}>
-                    <button
-                      type="button"
-                      className={`tag tag-${x} ${tag === x ? 'is-active' : ''}`}
-                      onClick={() => setTag(x)}
-                      aria-pressed={tag === x}
-                    >
-                      {t.tags[x] || x}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <TagFilter
+              tags={tags}
+              selectedTag={selectedTag}
+              onSelect={setSelectedTag}
+              locale={locale}
+            />
           </div>
         </section>
-        {sectors.map((s) => {
-          const list = visible.filter((c) => c.sector === s.key)
-          if (list.length === 0) return null
+        {sectors.map((sector) => {
+          const sectorCompanies = visibleCompanies.filter(
+            (company) => company.sector === sector.key
+          )
+          if (sectorCompanies.length === 0) return null
           return (
-            <React.Fragment key={s.key}>
+            <React.Fragment key={sector.key}>
               <section className="directory-sector">
                 <div className="inner">
                   <header className="major">
                     <h2>
                       <Link
-                        to={localizePath(locale, `/${pick(s.slug, locale)}/`)}
+                        to={localizePath(locale, `/${pick(sector.slug, locale)}/`)}
                       >
-                        {pick(s.name, locale)}
+                        {pick(sector.name, locale)}
                       </Link>
                     </h2>
                   </header>
                 </div>
               </section>
               <section className="spotlights">
-                {list.map((c) => (
+                {sectorCompanies.map((company) => (
                   <CompanyCard
-                    key={c.slug}
-                    company={c}
-                    referral={c.cta.referral ? referrals[c.cta.referral] : null}
+                    key={company.slug}
+                    company={company}
+                    referral={findReferral(
+                      data.allReferralsYaml.nodes,
+                      company
+                    )}
                     locale={locale}
                     page="directory"
                   />
@@ -103,7 +116,7 @@ const DirectoryPage = ({ data, pageContext }) => {
             </React.Fragment>
           )
         })}
-        {visible.length === 0 && (
+        {visibleCompanies.length === 0 && (
           <section>
             <div className="inner">
               <p>{t.directory.none}</p>
