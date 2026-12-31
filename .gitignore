@@ -8,9 +8,25 @@ yarn.lock
 /public
 .DS_Store
 
+# Test output
+/playwright-report
+/test-results
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Personal tool settings
+mise.local.toml
+lefthook-local.yml
+
 # Sublime stuff
 untitled.sublime-project
 untitled.sublime-workspace
 
-# Claude Code local config
-.claude/
+# Claude Code: only the shared rules, hook and settings are committed
+.claude/*
+!.claude/hooks/
+!.claude/rules/
+!.claude/settings.json

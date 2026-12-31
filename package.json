@@ -30,7 +30,10 @@
   "scripts": {
     "build": "gatsby build",
     "develop": "gatsby develop",
-    "format": "prettier --write 'src/**/*.js' '*.js'",
+    "lint": "eslint .",
+    "test": "playwright test --config playwright.unit.config.mjs",
+    "build:e2e": "GATSBY_GA4_ID=G-E2ETEST000 gatsby build",
+    "e2e": "playwright test",
     "clean": "gatsby clean",
     "serve": "gatsby serve",
     "check:stale": "node scripts/stale-companies.js",
@@ -38,9 +41,17 @@
     "photo": "node scripts/add-company-photo.js"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint-react/eslint-plugin": "^5.30.10",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@stylistic/eslint-plugin": "^6.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
     "js-yaml": "^5.4.3",
-    "prettier": "^3.9.10",
-    "sass-migrator": "^2.6.1"
+    "typescript": "^5.9.3"
   },
   "repository": {
     "type": "git",

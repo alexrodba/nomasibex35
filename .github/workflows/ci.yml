@@ -1,7 +1,7 @@
 name: CI
 
-# Pull requests: build the site to prove it compiles. Never deploys;
-# publishing happens in deploy.yml after merging to master.
+# Pull requests: lint, unit tests, build and browser tests on the build. Never
+# deploys; publishing happens in deploy.yml after merging to master.
 on:
   pull_request:
 
@@ -15,6 +15,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -31,4 +32,15 @@ jobs:
           restore-keys: |
             gatsby-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
       - run: npm ci
-      - run: npm run build
+      - run: npm run lint
+      - run: npm test
+      # Sets a made-up analytics ID, so that the consent banner can be tested.
+      - run: npm run build:e2e
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
