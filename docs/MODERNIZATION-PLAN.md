@@ -1,7 +1,7 @@
 # No Más IBEX 35 — Modernization plan (October 2026)
 
 Goal of the site: help people in Spain find alternatives to IBEX 35 companies, and
-earn referral income where possible (covers hosting, the rest is donated).
+earn referral income where possible (covers hosting, the rest is reinvested in advertising the project).
 
 Decisions already taken (from the Q&A on 2026-10-11):
 
@@ -31,7 +31,7 @@ Decisions already taken (from the Q&A on 2026-10-11):
 | 1 Deploy pipeline | Live (2026-10-12) | PR #1 merged; Pages via Actions; custom domain `nomasibex35.com` (apex canonical, `www` redirects); certificate approved, HTTPS enforced. DNS at GoDaddy (Netlify account closed). During propagation stale resolvers caused an apex/www redirect loop that cleared once caches expired. Domain verified in GitHub Pages (TXT `_github-pages-challenge-alexrodba` in GoDaddy; keep it). |
 | 2 Tech cleanup | Done (2026-10-12) | GA4 loaded by hand after consent instead of the gtag plugin (so nothing reaches Google before "Aceptar"). Image pipeline installed but wiring to `gatsby-plugin-image` deferred to Phase 3, where pages become data-driven. Lighthouse/a11y pass on tiles also moved to Phase 3. `/cookies/` page added early because the banner links to it. |
 | 3 Content model + i18n | Done (2026-10-12) | YAML data + hand-rolled es/ca routing, Catalan slugs, hreflang, legacy-URL redirect pages, markdown legal pages (sobre, transparencia, aviso legal), directory with tag filter, build-time validation. Images now go through gatsby-plugin-image. |
-| 4 Content refresh | Done (2026-10-12) | IBEX list verified against the Sep 2026 CAT review (no changes since Jul 2024; next review 10 Dec 2026). 9 existing alternatives re-checked (warnings on HolaLuz, Parlem, Triodos; Euskaltel tagged `multinacional`). 55 new companies across all sectors, es + ca (photos added later, see below). "Otros" shows an explanatory note instead of alternatives. Research reports: `research-ibex.md`, `research-alternatives.md` (session scratchpad; key facts are in the YAML). Catalan reviewed by Àlex (Linear PRI-406, done 2026-10-14). |
+| 4 Content refresh | Done (2026-10-12) | IBEX list verified against the Sep 2026 CAT review (no changes since Jul 2024; next review 10 Dec 2026). 9 existing alternatives re-checked (warnings on HolaLuz, Parlem, Triodos; Euskaltel tagged `multinacional`). 55 new companies across all sectors, es + ca (photos added later, see below). "Otros" shows an explanatory note instead of alternatives. Research reports: `research-ibex.md`, `research-alternatives.md` (session scratchpad; key facts are in the YAML). Catalan reviewed (2026-10-14). |
 | 5 Referrals | Registry done, applications pending | 19 programmes registered in `referrals.yaml`, all `researching`. Only 7 are real affiliate programmes (Awin: Simyo, Back Market; Tradedoubler: Ouigo; N26, Revolut/Impact, bunq/Everflow, CrowdFarming/FlexOffers). The rest are personal invite codes whose terms usually forbid public use: do not publish. Awin needs a NIF, bank account and a refundable 5 € deposit. Payouts go to the owner personally (see Decisions below). |
 | 6 Maintenance | Done (2026-10-12), first manual run 2026-10-14 | `link-check.yml` (monthly lychee over the built site, opens/updates an issue), `content-reminders.yml` (IBEX review issue on 12 June / 12 December; monthly stale-company issue from `scripts/stale-companies.js`), Dependabot. Both run by hand on 2026-10-14: `LINK_CHECK_ISSUE` = 16 (rolling broken-links issue); set `STALE_CHECK_ISSUE` once the stale check opens its first issue (none stale yet). Labels `mantenimiento` and `enlaces-rotos` created (the IBEX job fails without them). |
 
@@ -39,7 +39,7 @@ Decisions already taken (from the Q&A on 2026-10-11):
 
 **Photos + attribution (2026-10-12):** all 64 companies now have a photo. The 55 new ones came from Wikimedia Commons; since 2026-10-14 every photo is CC0, public domain or under the Unsplash licence (none needs visible attribution), and each card still shows its credit; `npm run photo -- <slug> "File:…"` adds more. Every outgoing link to a recommended company carries UTM parameters (`utm_source=nomasibex35`, `utm_medium=referral`, `utm_campaign=<sector>`, `utm_content=<page>-<cta|name>-<locale>`); approved affiliate links are left untouched.
 
-**Decisions (2026-10-12, later):** affiliate payouts go to the owner personally; no anonymisation (repo stays under the personal account); legal notice and transparency pages are hidden for now (files kept with `hidden: true`, restore by deleting that line). LSSI art. 10 requires identifying the site owner once affiliate income starts: revisit then. Every company list carries a general accuracy / not-financial-advice disclaimer. The three housing co-ops no longer use photos from their own websites: CC0 photos replaced them on 2026-10-14. Catalan review done (Linear PRI-406, 2026-10-14).
+**Decisions (2026-10-12, later):** affiliate payouts go to the owner personally; the repo stays under its current account; the owner is not named anywhere (2026-12-31); legal notice and transparency pages are hidden for now (files kept with `hidden: true`, restore by deleting that line). LSSI art. 10 requires identifying the site owner once affiliate income starts: revisit then. Every company list carries a general accuracy / not-financial-advice disclaimer. The three housing co-ops no longer use photos from their own websites: CC0 photos replaced them on 2026-10-14. Catalan review done (2026-10-14).
 
 **Toolchain (2026-12-31):** exact Node version in `.nvmrc`, mise tasks, lefthook hooks, ESLint for lint and format (Prettier removed), unit and browser tests with Playwright, all run by `ci.yml` on pull requests.
 
@@ -194,12 +194,12 @@ Changes vs the site's 2020 lists: **gone** — Bankia (absorbed by CaixaBank 202
 - **Turismo**: Fairbnb.coop, Ecotur, Rusticae, trains over flights (Renfe, Iryo, Ouigo — label Ouigo as SNCF), Alsa (National Express, multinacional).
 - **Otros**: hard to give consumer alternatives to steel and pharma. Recommendation: rename to **Medios** (press alternatives to the IBEX-adjacent media: El Salto, La Marea, CTXT, Crític, elDiario.es, Público) or drop the sector. Decide in Phase 4.
 
-**4d. Pages to write**: `/sobre` (what the site is, who runs it: anonymous, how to contribute), `/transparencia` (affiliate list, income, donations), `/aviso-legal`, `/cookies`, GitHub issue template "Sugerir una empresa".
+**4d. Pages to write**: `/sobre` (what the site is, who runs it: anonymous, how to contribute), `/transparencia` (affiliate list, income and its use), `/aviso-legal`, `/cookies`, GitHub issue template "Sugerir una empresa".
 
 ### Phase 5 — Referral programmes · ongoing, ~1 day to set up
 1. Build `referrals.yaml` with columns: company, programme type (public affiliate / network / invite‑a‑friend code / none), network (Awin, Tradedoubler, Impact, Admitad), status (`researching`, `applied`, `approved`, `rejected`, `none`), payout, link, disclosure.
 2. Apply. Expected landscape (verify): invite-a-friend codes at HolaLuz, Octopus Energy España, Digi, Finetwork, Pepephone (MasOrange, exclude), N26/Revolut/Bunq (multinational neobanks), MyInvestor; affiliate networks for Back Market, Ecoalf, Iryo/Ouigo/Renfe (Awin/Tradedoubler); **none** for cooperatives (Som Energia, Fiare, Consum…) which is fine and is the point of the tiered model.
-3. Most networks accept a content site with a privacy policy and legal notice; some want a legal entity or invoicing capability. Anonymous project + donations needs a decision: who invoices? Flag for you.
+3. Most networks accept a content site with a privacy policy and legal notice; some want a legal entity or invoicing capability. Anonymous project with income needs a decision: who invoices? Flag for you.
 4. Until a link is approved, the CTA is the plain signup URL with `utm_source=nomasibex35`.
 
 ### Phase 6 — Keep it alive · recurring

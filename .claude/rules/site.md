@@ -24,6 +24,7 @@ paths:
 
 - `src/lib/analytics.js` is the only code that loads Google Analytics, and only after consent. The site sets no cookies of its own. The choice is stored in `localStorage`.
 - Fonts are self-hosted. Do not add any other third-party script, font, embed or image host.
+- The build adds a content security policy to every page (`gatsby/content-security-policy.js`). A new outside host, or an inline script added in the browser, is blocked until it is listed there. The development site has no policy.
 - `static/sw.js` removes the service worker of the 2020 site from returning visitors' browsers. Do not delete it.
 
 ## HTML and accessibility
@@ -41,7 +42,7 @@ paths:
 
 ## Styles
 
-- Colours, sizes and durations come from `src/assets/scss/libs/_vars.scss`. The design is based on the Forty template and is not up for redesign.
+- Colours, sizes and durations come from `src/assets/scss/libs/_vars.scss`. White text goes on the `tint` colours, never on the paler `accent` ones. The design is based on the Forty template and is not up for redesign.
 - `base/_accessibility.scss` loads last. It holds the focus outline, the skip link and the `prefers-reduced-motion` rules. New movement respects that setting too.
 
 ## Template credit

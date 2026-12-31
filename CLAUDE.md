@@ -18,7 +18,7 @@ The live site https://nomasibex35.com: a non-profit, open-source list of alterna
 - `src/templates/`: one file per kind of page. `src/pages/404.js` is the only page Gatsby finds by itself.
 - `src/components/` and `src/lib/`: shared components, and the analytics, UTM, referral and structured data code.
 - `src/assets/scss/`: the styles, based on the Forty template.
-- `gatsby-node.js`: creates every page in both languages, and `llms.txt`. `gatsby/` holds the content checks that stop the build and the text of `llms.txt`.
+- `gatsby-node.js`: creates every page in both languages, and `llms.txt`. `gatsby/` holds the content checks that stop the build, the text of `llms.txt` and the content security policy.
 - `static/`: files published exactly as they are.
 - `scripts/`: maintenance tools run by hand or by a workflow.
 - `tests/unit/` and `tests/e2e/`: Playwright tests of the source and of the built site.

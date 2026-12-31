@@ -36,7 +36,7 @@ Tenir o no programa d'afiliació **no influeix** en quines empreses hi apareixen
 | Allotjament (GitHub Pages) | 0 € |
 | Ingressos per afiliació | 0 € |
 
-Quan hi hagi ingressos, es destinaran primer a cobrir el domini i la resta es donarà a una entitat sense ànim de lucre que anunciarem aquí.
+Quan hi hagi ingressos, es destinaran primer a cobrir el domini i la resta es reinvertirà en publicitat del projecte per arribar a més gent.
 
 ## Dades
 

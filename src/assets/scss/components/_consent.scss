@@ -3,6 +3,15 @@
 
 /* Consent banner */
 
+	// Room to scroll the last links of the page out from under the banner.
+	.body:has(.consent-banner) #footer {
+		padding-bottom: 8em;
+
+		@include skel.breakpoint(small) {
+			padding-bottom: 14em;
+		}
+	}
+
 	.consent-banner {
 		background-color: functions.palette(bg-alt);
 		border-top: solid 1px functions.palette(border);

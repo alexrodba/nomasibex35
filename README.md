@@ -2,7 +2,7 @@
 
 [nomasibex35.com](https://nomasibex35.com) — alternativas a las empresas del IBEX 35, sector por sector.
 Proyecto sin ánimo de lucro, anónimo y de código abierto. Algunos enlaces son de afiliación: los
-ingresos cubren los gastos del sitio y el resto se dona a beneficencia.
+ingresos cubren los gastos del sitio y el resto se reinvierte en publicidad para llegar a más gente.
 
 ## Contribuir
 
