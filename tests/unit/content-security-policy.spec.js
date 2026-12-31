@@ -32,6 +32,9 @@ test.describe('addPolicy', () => {
     expect(protectedHtml).toContain(
       "script-src 'self' https://*.googletagmanager.com;"
     )
+    expect(protectedHtml).toContain(
+      "connect-src 'self' https://*.google-analytics.com https://*.google.com https://*.googletagmanager.com;"
+    )
   })
 
   test('replaces the policy of an earlier build', () => {

@@ -9,7 +9,7 @@ const SCRIPT = /<script([^>]*)>([\s\S]*?)<\/script>/g
 // The hosts Google documents for Analytics 4 without advertising features.
 const TAG_MANAGER = 'https://*.googletagmanager.com'
 const ANALYTICS = 'https://*.google-analytics.com'
-const ANALYTICS_4 = 'https://*.analytics.google.com'
+const GOOGLE = 'https://*.google.com'
 
 function hashInlineScripts(html) {
   const hashes = Array.from(html.matchAll(SCRIPT))
@@ -36,7 +36,7 @@ function buildPolicy(html, usesAnalytics) {
     'font-src': ["'self'", 'data:'],
     'connect-src': [
       "'self'",
-      ...analytics(ANALYTICS, ANALYTICS_4, TAG_MANAGER),
+      ...analytics(ANALYTICS, GOOGLE, TAG_MANAGER),
     ],
     'object-src': ["'none'"],
     'base-uri': ["'self'"],

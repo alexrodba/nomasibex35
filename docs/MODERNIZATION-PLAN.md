@@ -194,12 +194,12 @@ Changes vs the site's 2020 lists: **gone** — Bankia (absorbed by CaixaBank 202
 - **Turismo**: Fairbnb.coop, Ecotur, Rusticae, trains over flights (Renfe, Iryo, Ouigo — label Ouigo as SNCF), Alsa (National Express, multinacional).
 - **Otros**: hard to give consumer alternatives to steel and pharma. Recommendation: rename to **Medios** (press alternatives to the IBEX-adjacent media: El Salto, La Marea, CTXT, Crític, elDiario.es, Público) or drop the sector. Decide in Phase 4.
 
-**4d. Pages to write**: `/sobre` (what the site is, who runs it: anonymous, how to contribute), `/transparencia` (affiliate list, income, donations), `/aviso-legal`, `/cookies`, GitHub issue template "Sugerir una empresa".
+**4d. Pages to write**: `/sobre` (what the site is, who runs it: anonymous, how to contribute), `/transparencia` (affiliate list, income and its use), `/aviso-legal`, `/cookies`, GitHub issue template "Sugerir una empresa".
 
 ### Phase 5 — Referral programmes · ongoing, ~1 day to set up
 1. Build `referrals.yaml` with columns: company, programme type (public affiliate / network / invite‑a‑friend code / none), network (Awin, Tradedoubler, Impact, Admitad), status (`researching`, `applied`, `approved`, `rejected`, `none`), payout, link, disclosure.
 2. Apply. Expected landscape (verify): invite-a-friend codes at HolaLuz, Octopus Energy España, Digi, Finetwork, Pepephone (MasOrange, exclude), N26/Revolut/Bunq (multinational neobanks), MyInvestor; affiliate networks for Back Market, Ecoalf, Iryo/Ouigo/Renfe (Awin/Tradedoubler); **none** for cooperatives (Som Energia, Fiare, Consum…) which is fine and is the point of the tiered model.
-3. Most networks accept a content site with a privacy policy and legal notice; some want a legal entity or invoicing capability. Anonymous project + donations needs a decision: who invoices? Flag for you.
+3. Most networks accept a content site with a privacy policy and legal notice; some want a legal entity or invoicing capability. Anonymous project with income needs a decision: who invoices? Flag for you.
 4. Until a link is approved, the CTA is the plain signup URL with `utm_source=nomasibex35`.
 
 ### Phase 6 — Keep it alive · recurring
