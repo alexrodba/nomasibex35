@@ -1,5 +1,6 @@
 const fs = require('fs')
 const path = require('path')
+const { addPolicyToPages } = require('./gatsby/content-security-policy')
 const { buildLlmsText } = require('./gatsby/llms')
 const { findContentProblems } = require('./gatsby/validate-content')
 const {
@@ -154,6 +155,10 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
 }
 
 exports.onPostBuild = async ({ graphql, reporter }) => {
+  addPolicyToPages(path.join(__dirname, 'public'), {
+    usesAnalytics: Boolean(process.env.GATSBY_GA4_ID),
+  })
+
   const result = await graphql(`
     {
       site {
