@@ -5,7 +5,6 @@ module.exports = {
     defaultLang: 'es',
     languages: ['es', 'ca'],
     repository: 'https://github.com/alexrodba/nomasibex35',
-    ga4Id: process.env.GATSBY_GA4_ID || '',
   },
   trailingSlash: 'always',
   plugins: [

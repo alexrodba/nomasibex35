@@ -11,7 +11,7 @@ Decisions already taken (from the Q&A on 2026-10-11):
 | Content     | Full refresh: update IBEX 35 lists, re-verify existing alternatives, fill the 5 empty sectors |
 | Referrals   | None exist today; research programs, build the plumbing, add links as they are approved |
 | Hosting     | GitHub Pages, custom domain `nomasibex35.com` (no `pathPrefix`) |
-| Analytics   | GA4 via gtag, with a consent banner (AEPD rules) |
+| Analytics   | Cloudflare Web Analytics, with a consent banner |
 | Design      | Keep the Forty look; modernize CSS, images, components |
 | Listing bar | Tiered: list any non-IBEX option, tag each (cooperativa, B Corp, renovable, banca ética, local, multinacional, afiliado) |
 | Languages   | Spanish (default, `/`) + Catalan (`/ca/`) |
@@ -119,9 +119,9 @@ lastVerified: 2026-10-11
 
 **i18n approach: hand-rolled, not `gatsby-plugin-react-i18next`.** That plugin's last release is Dec 2022 (v3.0.1, pinned to i18next 22 / react-i18next 12). It works on Gatsby 5 but is unmaintained. With ~10 page types and ~40 companies, generating `/x` and `/ca/x` from `createPages` with a `locale` in page context, plus a `t()` helper over two YAML files, is about 80 lines and has no dependency risk. Each page emits `<link rel="alternate" hreflang>` for both locales plus `x-default`.
 
-**Referral links.** `AffiliateLink` renders `<a rel="sponsored nofollow noopener" target="_blank">`, appends a visible "enlace de afiliado" label, and fires a GA4 `affiliate_click` event with company + sector. Spanish law (LSSI art. 20, Ley General de Publicidad, AUTOCONTROL guidance) requires commercial links to be identifiable as such; the label plus a `/transparencia` page listing all affiliate relationships and income use covers it.
+**Referral links.** `AffiliateLink` renders `<a rel="sponsored nofollow noopener" target="_blank">`, and appends a visible "enlace de afiliado" label. Spanish law (LSSI art. 20, Ley General de Publicidad, AUTOCONTROL guidance) requires commercial links to be identifiable as such; the label plus a `/transparencia` page listing all affiliate relationships and income use covers it.
 
-**Analytics + consent.** `gatsby-plugin-google-gtag` with `anonymize_ip`, gtag Consent Mode v2 defaulting `analytics_storage` to `denied`, and a `ConsentBanner` with equally prominent *Aceptar* / *Rechazar* buttons (AEPD cookie guide, in force since Jan 2024). Choice stored in `localStorage`; `/cookies` page explains it. No cookies are set until accept.
+**Analytics + consent.** Cloudflare Web Analytics, loaded only after consent, and a `ConsentBanner` with equally prominent *Aceptar* / *Rechazar* buttons (AEPD cookie guide, in force since Jan 2024). Choice stored in `localStorage`; the `/cookies` page explains it. It replaced Google Analytics 4 and sets no cookies.
 
 ---
 
@@ -138,7 +138,7 @@ Each phase ends in a PR to `master` and a deploy. Effort is for one person worki
 
 ### Phase 2 — Tech cleanup, same look · ~1–2 days
 1. Replace `react-helmet` with a `Seo` component on Gatsby's Head API (title, description, canonical, OG, hreflang).
-2. Replace `gatsby-plugin-google-analytics` with `gatsby-plugin-google-gtag` + `ConsentBanner` (above). You supply the GA4 Measurement ID.
+2. Replace `gatsby-plugin-google-analytics` with analytics loaded after consent + `ConsentBanner` (above).
 3. Remove `gatsby-plugin-offline` (and add the unregister step so existing visitors drop the old SW).
 4. Fix manifest: name, colours, icon; add `gatsby-plugin-sitemap`, `static/robots.txt`.
 5. Delete `elements.js`, `generic.js`, `Contact.js`, template README, `humans.txt`; write a real README and Footer (project description, GitHub link, "Sugerir una empresa" → GitHub issue template, legal links).
@@ -212,7 +212,7 @@ Changes vs the site's 2020 lists: **gone** — Bankia (absorbed by CaixaBank 202
 
 ## 3. Decisions on the open questions (2026-10-12)
 
-1. **GA4 Measurement ID** — live since 2026-10-13 (`G-ES2VYCZZCE`, repository variable `GATSBY_GA4_ID`). Loaded only after consent; page views come from GA4 enhanced measurement.
+1. **Analytics** — Cloudflare Web Analytics, with its public site token in the repository variable `GATSBY_CLOUDFLARE_TOKEN`. Loaded only after consent. It has no custom events, so clicks on companies are not measured.
 2. **Domain** — registered at GoDaddy or cdmon (to confirm when doing the DNS cut-over). The AWS IPs are whatever the old host was; they stop mattering once DNS points at GitHub Pages.
 3. **Invoicing entity for affiliate payouts** — deferred to Phase 5.
 4. **"Otros" sector** — stays as is: the bucket for IBEX constituents that fit no other sector. Alternatives there are "where applicable".

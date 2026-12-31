@@ -75,7 +75,7 @@ const ca = {
     design: 'Disseny',
   },
   consent: {
-    text: "Fem servir Google Analytics per saber quines seccions es visiten més. Només s'activa si ho acceptes.",
+    text: "Fem servir Cloudflare Web Analytics, que no instal·la galetes, per saber quines seccions es visiten més. Només s'activa si ho acceptes.",
     more: 'Més informació',
     accept: 'Accepta',
     reject: 'Rebutja',
@@ -84,12 +84,13 @@ const ca = {
   cookies: {
     title: 'Política de galetes',
     description:
-      'Quines galetes fa servir No Más IBEX 35 i com canviar la teva elecció.',
-    p1: "Aquest lloc no fa servir galetes pròpies. Si acceptes l'avís que apareix a la primera visita, carreguem Google Analytics 4, que instal·la galetes de mesura (_ga, _ga_*) per comptar visites de forma agregada i amb la IP anonimitzada. Si ho rebutges, no es carrega res de Google i no s'instal·la cap galeta.",
+      'Com mesura les visites No Más IBEX 35, sense galetes, i com canviar la teva elecció.',
+    p1: "Aquest lloc no fa servir galetes. Si acceptes l'avís que apareix a la primera visita, carreguem Cloudflare Web Analytics per comptar visites de forma agregada. El teu navegador envia a Cloudflare la pàgina que visites, la pàgina d'on vens, dades tècniques del navegador i del sistema operatiu i temps de càrrega; com en qualsevol connexió, Cloudflare rep també la teva adreça IP. Segons Cloudflare, el servei no fa servir galetes ni emmagatzematge local i no identifica els visitants. Cloudflare és una empresa dels Estats Units i pot tractar les dades fora de la Unió Europea. Si ho rebutges, no es carrega res de Cloudflare.",
     p2: "La teva elecció es desa a l'emmagatzematge local del navegador per no tornar-te a preguntar. Pots canviar-la aquí:",
     withdraw: 'Retirar el consentiment',
     askAgain: 'Tornar a preguntar',
-    p3: "Els enllaços a empreses externes poden portar paràmetres d'afiliació; en fer-hi clic surts d'aquest lloc i s'apliquen les polítiques de l'empresa de destinació.",
+    p3: "Abans fèiem servir Google Analytics. Si ens vas visitar llavors, quan tornes a entrar esborrem del teu navegador les seves galetes (_ga i _ga_*) i l'elecció que vas desar sobre elles.",
+    p4: "Els enllaços a empreses externes poden portar paràmetres d'afiliació; en fer-hi clic surts d'aquest lloc i s'apliquen les polítiques de l'empresa de destinació.",
   },
   notFound: {
     title: 'Pàgina no trobada',

@@ -1,10 +1,14 @@
-// GA4 is loaded only after the visitor accepts analytics cookies ("basic"
-// consent mode: nothing is sent to Google until then). The choice is kept in
-// localStorage so the banner is shown once.
+// Cloudflare Web Analytics is loaded only after the visitor accepts it. The
+// choice is kept in localStorage so the banner is shown once.
 
-const CONSENT_KEY = 'nmi35-consent'
+const CONSENT_KEY = 'nmi35-cloudflare-consent'
 export const GRANTED = 'granted'
 export const DENIED = 'denied'
+
+// The earlier choice was about Google Analytics, so it says nothing about
+// Cloudflare: it is deleted and the visitor is asked again.
+const GOOGLE_CONSENT_KEY = 'nmi35-consent'
+const GOOGLE_COOKIE_NAME = /^_ga(_|$)/
 
 let loaded = false
 
@@ -32,33 +36,38 @@ export function clearConsent() {
   }
 }
 
-function gtag() {
-  window.dataLayer = window.dataLayer || []
-  window.dataLayer.push(arguments)
-}
-
-export function loadAnalytics(measurementId) {
-  if (loaded || !measurementId || typeof window === 'undefined') return
+export function loadAnalytics(siteToken) {
+  if (loaded || !siteToken || typeof window === 'undefined') return
   loaded = true
-  gtag('consent', 'default', {
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    analytics_storage: 'granted',
-  })
-  gtag('js', new Date())
-  // Page views: GA4 sends the first one on config and, through the data
-  // stream's enhanced measurement (on by default), one per in-site navigation
-  // (browser history changes). The site sends no page views of its own, so
-  // nothing is counted twice.
-  gtag('config', measurementId, { anonymize_ip: true })
+  // Cloudflare counts the first page and, by watching the browser history,
+  // every page the visitor opens after it.
   const script = document.createElement('script')
-  script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`
+  script.type = 'module'
+  script.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+  script.dataset.cfBeacon = JSON.stringify({ token: siteToken })
   document.head.appendChild(script)
 }
 
-export function trackEvent(name, params) {
-  if (!loaded) return
-  gtag('event', name, params)
+/** Google set its cookies on the widest domain it could, so each parent domain is tried. */
+function deleteCookie(name) {
+  const expired = `${name}=; Max-Age=0; path=/`
+  document.cookie = expired
+  const labels = window.location.hostname.split('.')
+  for (let i = 0; i < labels.length - 1; i++) {
+    document.cookie = `${expired}; domain=${labels.slice(i).join('.')}`
+  }
+}
+
+/** Deletes what Google Analytics left in the browsers of returning visitors. */
+export function removeGoogleAnalyticsLeftovers() {
+  try {
+    window.localStorage.removeItem(GOOGLE_CONSENT_KEY)
+  } catch {
+    // storage blocked: there is no earlier choice to delete
+  }
+  document.cookie
+    .split('; ')
+    .map((cookie) => cookie.split('=')[0])
+    .filter((name) => GOOGLE_COOKIE_NAME.test(name))
+    .forEach(deleteCookie)
 }

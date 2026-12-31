@@ -3,7 +3,6 @@ import { GatsbyImage, getImage } from 'gatsby-plugin-image'
 import AffiliateLink from './AffiliateLink'
 import { TagList } from './TagBadge'
 import { getDictionary, pick } from '../i18n'
-import { trackEvent } from '../lib/analytics'
 import { isApprovedReferral } from '../lib/referrals'
 import { withUtm } from '../lib/utm'
 
@@ -92,13 +91,6 @@ const CompanyCard = ({ company, referral, locale, page = 'sector' }) => {
                 })}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent('outbound_click', {
-                    company: company.slug,
-                    sector: company.sector,
-                    placement: 'name',
-                  })
-                }
               >
                 {company.name}
               </a>
@@ -122,7 +114,6 @@ const CompanyCard = ({ company, referral, locale, page = 'sector' }) => {
               <AffiliateLink
                 href={company.cta.url}
                 referral={referral}
-                company={company.slug}
                 sector={company.sector}
                 locale={locale}
                 page={page}

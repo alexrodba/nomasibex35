@@ -19,7 +19,7 @@ function fakeBrowser() {
     },
   }
   globalThis.document = {
-    createElement: (tagName) => ({ tagName }),
+    createElement: (tagName) => ({ tagName, dataset: {} }),
     head: { appendChild: (element) => scripts.push(element) },
   }
   return { stored, scripts }
@@ -37,10 +37,17 @@ function fakeBrowserWithBlockedStorage() {
   }
 }
 
-function listCommands() {
-  return (globalThis.window.dataLayer || []).map((command) =>
-    Array.from(command)
-  )
+/** Records every write to document.cookie, which reads as the given text. */
+function fakeCookies(hostname, cookies) {
+  const written = []
+  globalThis.window.location = { hostname }
+  Object.defineProperty(globalThis.document, 'cookie', {
+    get: () => cookies,
+    set: (cookie) => {
+      written.push(cookie)
+    },
+  })
+  return written
 }
 
 test.afterEach(() => {
@@ -65,7 +72,9 @@ test.describe('stored consent', () => {
     storeConsent('granted')
 
     expect(getStoredConsent()).toBe('granted')
-    expect(Object.fromEntries(stored)).toEqual({ 'nmi35-consent': 'granted' })
+    expect(Object.fromEntries(stored)).toEqual({
+      'nmi35-cloudflare-consent': 'granted',
+    })
   })
 
   test('forgets the choice when it is cleared', () => {
@@ -124,30 +133,29 @@ test.describe('loadAnalytics', () => {
     loadFreshAnalytics()
 
     expect(scripts).toEqual([])
-    expect(listCommands()).toEqual([])
   })
 
-  test('does nothing without a measurement ID', () => {
+  test('does nothing without a site token', () => {
     const { scripts } = fakeBrowser()
     const { loadAnalytics } = loadFreshAnalytics()
 
     loadAnalytics('')
 
     expect(scripts).toEqual([])
-    expect(listCommands()).toEqual([])
   })
 
-  test('adds the Google script for the measurement ID', () => {
+  test('adds the Cloudflare script with the site token', () => {
     const { scripts } = fakeBrowser()
     const { loadAnalytics } = loadFreshAnalytics()
 
-    loadAnalytics('G-TEST000000')
+    loadAnalytics('test-token')
 
     expect(scripts).toEqual([
       {
         tagName: 'script',
-        async: true,
-        src: 'https://www.googletagmanager.com/gtag/js?id=G-TEST000000',
+        type: 'module',
+        src: 'https://static.cloudflareinsights.com/beacon.min.js',
+        dataset: { cfBeacon: '{"token":"test-token"}' },
       },
     ])
   })
@@ -156,66 +164,58 @@ test.describe('loadAnalytics', () => {
     const { scripts } = fakeBrowser()
     const { loadAnalytics } = loadFreshAnalytics()
 
-    loadAnalytics('G-TEST000000')
-    loadAnalytics('G-TEST000000')
+    loadAnalytics('test-token')
+    loadAnalytics('test-token')
 
     expect(scripts).toHaveLength(1)
-    expect(listCommands()).toHaveLength(3)
-  })
-
-  test('denies advertising storage and grants analytics storage', () => {
-    fakeBrowser()
-    const { loadAnalytics } = loadFreshAnalytics()
-
-    loadAnalytics('G-TEST000000')
-
-    expect(listCommands()[0]).toEqual([
-      'consent',
-      'default',
-      {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'granted',
-      },
-    ])
-  })
-
-  test('configures the measurement ID with anonymous IP addresses', () => {
-    fakeBrowser()
-    const { loadAnalytics } = loadFreshAnalytics()
-
-    loadAnalytics('G-TEST000000')
-
-    expect(listCommands()[2]).toEqual([
-      'config',
-      'G-TEST000000',
-      { anonymize_ip: true },
-    ])
   })
 })
 
-test.describe('trackEvent', () => {
-  test('sends nothing before analytics is loaded', () => {
+test.describe('removeGoogleAnalyticsLeftovers', () => {
+  test('deletes the Google cookies on the host and its parent domain', () => {
     fakeBrowser()
-    const { trackEvent } = loadFreshAnalytics()
+    const written = fakeCookies(
+      'www.nomasibex35.com',
+      '_ga=GA1.1.1.1; other=kept; _ga_ABC123=GS1.1.1; _gallery=kept'
+    )
+    const { removeGoogleAnalyticsLeftovers } = loadFreshAnalytics()
 
-    trackEvent('outbound_click', { sector: 'bicicletas' })
+    removeGoogleAnalyticsLeftovers()
 
-    expect(listCommands()).toEqual([])
+    expect(written).toEqual([
+      '_ga=; Max-Age=0; path=/',
+      '_ga=; Max-Age=0; path=/; domain=www.nomasibex35.com',
+      '_ga=; Max-Age=0; path=/; domain=nomasibex35.com',
+      '_ga_ABC123=; Max-Age=0; path=/',
+      '_ga_ABC123=; Max-Age=0; path=/; domain=www.nomasibex35.com',
+      '_ga_ABC123=; Max-Age=0; path=/; domain=nomasibex35.com',
+    ])
   })
 
-  test('sends the event once analytics is loaded', () => {
-    fakeBrowser()
-    const { loadAnalytics, trackEvent } = loadFreshAnalytics()
-    loadAnalytics('G-TEST000000')
+  test('deletes the choice about Google and keeps the one about Cloudflare', () => {
+    const { stored } = fakeBrowser()
+    fakeCookies('nomasibex35.com', '')
+    stored.set('nmi35-consent', 'granted')
+    stored.set('nmi35-cloudflare-consent', 'denied')
+    const { removeGoogleAnalyticsLeftovers } = loadFreshAnalytics()
 
-    trackEvent('outbound_click', { sector: 'bicicletas' })
+    removeGoogleAnalyticsLeftovers()
 
-    expect(listCommands()[3]).toEqual([
-      'event',
-      'outbound_click',
-      { sector: 'bicicletas' },
+    expect(Object.fromEntries(stored)).toEqual({
+      'nmi35-cloudflare-consent': 'denied',
+    })
+  })
+
+  test('still deletes the cookies when storage is blocked', () => {
+    fakeBrowserWithBlockedStorage()
+    const written = fakeCookies('nomasibex35.com', '_ga=GA1.1.1.1')
+    const { removeGoogleAnalyticsLeftovers } = loadFreshAnalytics()
+
+    removeGoogleAnalyticsLeftovers()
+
+    expect(written).toEqual([
+      '_ga=; Max-Age=0; path=/',
+      '_ga=; Max-Age=0; path=/; domain=nomasibex35.com',
     ])
   })
 })

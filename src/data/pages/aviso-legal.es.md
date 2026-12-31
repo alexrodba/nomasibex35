@@ -28,7 +28,7 @@ El código del sitio se publica bajo licencia MIT y los textos bajo Creative Com
 
 ## Protección de datos
 
-No se recogen datos personales. El único tratamiento es la medición de audiencia con Google Analytics, que solo se activa con tu consentimiento; consulta la [política de cookies](/cookies/).
+No te pedimos datos personales. El único tratamiento que hacemos es la medición de audiencia con Cloudflare Web Analytics, que solo se activa con tu consentimiento; consulta la [política de cookies](/cookies/).
 
 ## Legislación
 

@@ -34,7 +34,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      # Sets a made-up analytics ID, so that the consent banner can be tested.
+      # Sets a made-up analytics token, so that the consent banner can be tested.
       - run: npm run build:e2e
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e

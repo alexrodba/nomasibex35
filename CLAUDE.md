@@ -5,7 +5,7 @@ The live site https://nomasibex35.com: a non-profit, open-source list of alterna
 ## What must never break
 
 - **Merging publishes.** Every push to `master` builds the site and puts it live at once. Work on a branch and open a pull request. Only the owner merges.
-- **No analytics before consent.** No Google script loads and no event is sent until the visitor accepts the banner, nor if they decline. The cookies page promises it.
+- **No analytics before consent.** Nothing from Cloudflare Web Analytics loads and no measurement is sent until the visitor accepts the banner, nor if they decline. The cookies page promises it.
 - **Honest listings.** Published facts, dates and image credits change only after someone has checked them. Full rules: `.claude/rules/content.md`.
 - **Marked affiliate links.** An approved affiliate link always carries its visible label and `rel="sponsored nofollow noopener"`, and its URL is never edited.
 - **Two languages, always.** Every page and every text exists in Spanish and in Catalan.

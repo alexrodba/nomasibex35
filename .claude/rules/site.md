@@ -22,7 +22,8 @@ paths:
 
 ## Privacy
 
-- `src/lib/analytics.js` is the only code that loads Google Analytics, and only after consent. The site sets no cookies of its own. The choice is stored in `localStorage`.
+- `src/lib/analytics.js` is the only code that loads Cloudflare Web Analytics, and only after consent. The site sets no cookies. The choice is stored in `localStorage`. Cloudflare has no custom events, so clicks are not measured.
+- The same file deletes the cookies and the choice that Google Analytics left in returning visitors' browsers. Do not delete that code.
 - Fonts are self-hosted. Do not add any other third-party script, font, embed or image host.
 - The build adds a content security policy to every page (`gatsby/content-security-policy.js`). A new outside host, or an inline script added in the browser, is blocked until it is listed there. The development site has no policy.
 - `static/sw.js` removes the service worker of the 2020 site from returning visitors' browsers. Do not delete it.

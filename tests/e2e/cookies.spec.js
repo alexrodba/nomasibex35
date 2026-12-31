@@ -9,7 +9,7 @@ test('explains the cookies in Spanish', async ({ page, externalRequests }) => {
     page.getByRole('heading', { level: 1, name: 'Política de cookies' })
   ).toBeVisible()
   await expect(
-    page.getByText('Si lo rechazas, no se carga nada de Google')
+    page.getByText('Si lo rechazas, no se carga nada de Cloudflare')
   ).toBeVisible()
   await expect(
     page.getByRole('button', { name: 'Retirar el consentimiento' })
@@ -29,7 +29,7 @@ test('explains the cookies in Catalan', async ({ page, externalRequests }) => {
     page.getByRole('heading', { level: 1, name: 'Política de galetes' })
   ).toBeVisible()
   await expect(
-    page.getByText('Si ho rebutges, no es carrega res de Google')
+    page.getByText('Si ho rebutges, no es carrega res de Cloudflare')
   ).toBeVisible()
   await expect(
     page.getByRole('button', { name: 'Retirar el consentiment' })
@@ -48,7 +48,7 @@ test('stores a refusal when consent is withdrawn in Spanish', async ({
   await page.getByRole('button', { name: 'Aceptar' }).click()
   await expect
     .poll(() => externalRequests)
-    .toEqual(['https://www.googletagmanager.com/gtag/js?id=G-E2ETEST000'])
+    .toEqual(['https://static.cloudflareinsights.com/beacon.min.js'])
 
   const reloaded = page.waitForEvent('load')
   await page.getByRole('button', { name: 'Retirar el consentimiento' }).click()
@@ -56,13 +56,13 @@ test('stores a refusal when consent is withdrawn in Spanish', async ({
   await waitUntilInteractive(page)
 
   expect(
-    await page.evaluate(() => window.localStorage.getItem('nmi35-consent'))
+    await page.evaluate(() => window.localStorage.getItem('nmi35-cloudflare-consent'))
   ).toBe('denied')
   await expect(
     page.getByRole('region', { name: 'Aviso de cookies' })
   ).toBeHidden()
   expect(externalRequests).toEqual([
-    'https://www.googletagmanager.com/gtag/js?id=G-E2ETEST000',
+    'https://static.cloudflareinsights.com/beacon.min.js',
   ])
 })
 
@@ -74,7 +74,7 @@ test('stores a refusal when consent is withdrawn in Catalan', async ({
   await page.getByRole('button', { name: 'Accepta' }).click()
   await expect
     .poll(() => externalRequests)
-    .toEqual(['https://www.googletagmanager.com/gtag/js?id=G-E2ETEST000'])
+    .toEqual(['https://static.cloudflareinsights.com/beacon.min.js'])
 
   const reloaded = page.waitForEvent('load')
   await page.getByRole('button', { name: 'Retirar el consentiment' }).click()
@@ -82,11 +82,11 @@ test('stores a refusal when consent is withdrawn in Catalan', async ({
   await waitUntilInteractive(page)
 
   expect(
-    await page.evaluate(() => window.localStorage.getItem('nmi35-consent'))
+    await page.evaluate(() => window.localStorage.getItem('nmi35-cloudflare-consent'))
   ).toBe('denied')
   await expect(page.getByRole('region', { name: 'Avís de galetes' })).toBeHidden()
   expect(externalRequests).toEqual([
-    'https://www.googletagmanager.com/gtag/js?id=G-E2ETEST000',
+    'https://static.cloudflareinsights.com/beacon.min.js',
   ])
 })
 
@@ -103,7 +103,7 @@ test('stores a refusal when a visitor who never chose withdraws', async ({
   await waitUntilInteractive(page)
 
   expect(
-    await page.evaluate(() => window.localStorage.getItem('nmi35-consent'))
+    await page.evaluate(() => window.localStorage.getItem('nmi35-cloudflare-consent'))
   ).toBe('denied')
   await expect(
     page.getByRole('region', { name: 'Aviso de cookies' })
@@ -129,7 +129,7 @@ test('brings the Spanish banner back with "Volver a preguntar"', async ({
     page.getByRole('region', { name: 'Aviso de cookies' })
   ).toBeVisible()
   expect(
-    await page.evaluate(() => window.localStorage.getItem('nmi35-consent'))
+    await page.evaluate(() => window.localStorage.getItem('nmi35-cloudflare-consent'))
   ).toBe(null)
   expect(externalRequests).toEqual([])
 })
@@ -150,7 +150,7 @@ test('brings the Catalan banner back with "Tornar a preguntar"', async ({
     page.getByRole('region', { name: 'Avís de galetes' })
   ).toBeVisible()
   expect(
-    await page.evaluate(() => window.localStorage.getItem('nmi35-consent'))
+    await page.evaluate(() => window.localStorage.getItem('nmi35-cloudflare-consent'))
   ).toBe(null)
   expect(externalRequests).toEqual([])
 })

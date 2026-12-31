@@ -1,9 +1,15 @@
-import { getStoredConsent, GRANTED, loadAnalytics } from './src/lib/analytics'
+import {
+  getStoredConsent,
+  GRANTED,
+  loadAnalytics,
+  removeGoogleAnalyticsLeftovers,
+} from './src/lib/analytics'
 
-const GA4_ID = process.env.GATSBY_GA4_ID || ''
+const SITE_TOKEN = process.env.GATSBY_CLOUDFLARE_TOKEN || ''
 
 export const onClientEntry = () => {
-  if (GA4_ID && getStoredConsent() === GRANTED) {
-    loadAnalytics(GA4_ID)
+  removeGoogleAnalyticsLeftovers()
+  if (SITE_TOKEN && getStoredConsent() === GRANTED) {
+    loadAnalytics(SITE_TOKEN)
   }
 }
