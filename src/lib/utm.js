@@ -11,8 +11,8 @@
 // Existing utm_* parameters in the URL are kept, never overwritten.
 // Affiliate links are not passed through here: networks use their own click IDs.
 
-export const UTM_SOURCE = 'nomasibex35'
-export const UTM_MEDIUM = 'referral'
+const UTM_SOURCE = 'nomasibex35'
+const UTM_MEDIUM = 'referral'
 
 export function withUtm(
   href,
@@ -22,7 +22,7 @@ export function withUtm(
   let url
   try {
     url = new URL(href)
-  } catch (e) {
+  } catch {
     return href
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return href

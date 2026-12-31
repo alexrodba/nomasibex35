@@ -7,6 +7,7 @@ paths:
   - "src/assets/scss/**"
   - "src/fragments.js"
   - "gatsby-*.js"
+  - "gatsby/**"
   - "static/**"
 ---
 
@@ -15,7 +16,7 @@ paths:
 ## Pages and links
 
 - `gatsby-node.js` creates every page in both languages and passes `alternates`, the path of the page in each language. Build internal paths with `localizePath`, never by hand.
-- The 2020 URLs in `LEGACY_PATHS` must keep working: other sites link to them.
+- The 2020 URLs in `LEGACY_PATHS` must keep working: other sites link to them. `gatsby-config.js` keeps them out of the sitemap.
 - Links to listed companies go through `withUtm`, except approved affiliate links, which are left untouched.
 - A link that opens a new tab has `rel="noopener"`.
 
@@ -31,11 +32,17 @@ paths:
 - Everything works with the keyboard and focus is always visible. Use `<button>` for actions and `<a>` for navigation.
 - Decorative images have `alt=""`; images that carry meaning have a description.
 - Each language's text sits inside an element with the right `lang`.
+- While the menu is open, the page behind it is `inert`. Closing it returns the focus to the menu button.
+
+## Search engines and assistants
+
+- Each page that search engines may index has one JSON-LD `@graph`, built in `src/lib/structured-data.js`. Add to that graph instead of adding a second script.
+- `llms.txt` exists in both languages and is built from the published texts. Never write claims by hand in it.
 
 ## Styles
 
 - Colours, sizes and durations come from `src/assets/scss/libs/_vars.scss`. The design is based on the Forty template and is not up for redesign.
-- New transitions and animations that move things respect `prefers-reduced-motion`.
+- `base/_accessibility.scss` loads last. It holds the focus outline, the skip link and the `prefers-reduced-motion` rules. New movement respects that setting too.
 
 ## Template credit
 

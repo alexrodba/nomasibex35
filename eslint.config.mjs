@@ -68,7 +68,12 @@ export default defineConfig([
     },
   },
   {
-    files: ['gatsby-config.js', 'gatsby-node.js', 'scripts/**/*.js'],
+    files: [
+      'gatsby-config.js',
+      'gatsby-node.js',
+      'gatsby/**/*.js',
+      'scripts/**/*.js',
+    ],
     languageOptions: { sourceType: 'commonjs', globals: globals.node },
   },
   {
@@ -81,21 +86,10 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
   {
-    // The current source breaks these. They become errors once it is fixed.
     files: ['**/*.js'],
     rules: {
-      '@stylistic/indent-binary-ops': ['warn', 2],
       // The classic JSX runtime needs React in scope.
-      'no-unused-vars': ['warn', { varsIgnorePattern: '^React$' }],
-    },
-  },
-  {
-    files: ['src/**/*.js'],
-    rules: {
-      '@eslint-react/dom-no-dangerously-set-innerhtml': 'warn',
-      '@eslint-react/set-state-in-effect': 'warn',
-      '@eslint-react/use-state': 'warn',
-      'react-hooks/set-state-in-effect': 'warn',
+      'no-unused-vars': ['error', { varsIgnorePattern: '^React$' }],
     },
   },
 ])

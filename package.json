@@ -41,6 +41,7 @@
     "photo": "node scripts/add-company-photo.js"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint-react/eslint-plugin": "^5.30.10",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",

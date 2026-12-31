@@ -26,7 +26,8 @@
 			@include mixins.inner;
 		}
 
-		> * > * {
+		> * > *,
+		> main > * > * {
 			@include mixins.inner;
 		}
 

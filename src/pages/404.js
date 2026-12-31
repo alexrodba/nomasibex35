@@ -32,7 +32,9 @@ const NotFoundPage = () => {
 export default NotFoundPage
 
 export const Head = () => (
-  <Seo title={getDictionary('es').notFound.title} pathname="/404/">
-    <meta name="robots" content="noindex" />
-  </Seo>
+  <Seo
+    title={getDictionary('es').notFound.title}
+    pathname="/404/"
+    isIndexable={false}
+  />
 )

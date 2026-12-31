@@ -102,6 +102,7 @@
   }
 
   .close {
+    @include mixins.unstyled-button;
     @include skel.vendor('transition', 'color #{functions.duration(transition)} ease-in-out');
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
     border: 0;
@@ -166,14 +167,12 @@ body.is-ie {
 }
 
 .body.is-menu-visible {
-  // #wrapper {
-  // 	@include vendor('filter', 'blur(0.5em)');
-  // }
-
   #menu {
     @include skel.vendor('pointer-events', 'auto');
     opacity: 1;
     visibility: visible;
+    // Visible at once, or the close button cannot receive the focus yet.
+    transition-duration: functions.duration(menu), functions.duration(menu), 0s;
 
     .inner {
       @include skel.vendor('transform', 'none');

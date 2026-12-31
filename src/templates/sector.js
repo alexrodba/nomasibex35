@@ -6,6 +6,7 @@ import Seo from '../components/Seo'
 import CompanyCard from '../components/CompanyCard'
 import Disclaimer from '../components/Disclaimer'
 import { getDictionary, pick, SUGGEST_URL } from '../i18n'
+import { findReferral } from '../lib/referrals'
 
 const SectorPage = ({ data, pageContext }) => {
   const { locale, alternates } = pageContext
@@ -13,17 +14,16 @@ const SectorPage = ({ data, pageContext }) => {
   const sector = data.sectorsYaml
   const companies = data.allCompaniesYaml.nodes
   const ibex = data.allIbex35Yaml.nodes
-  const referrals = Object.fromEntries(
-    data.allReferralsYaml.nodes.map((r) => [r.key, r])
-  )
-  const src = sector.image && getSrc(getImage(sector.image))
+  const bannerImage = sector.image && getSrc(getImage(sector.image))
 
   return (
     <Layout locale={locale} alternates={alternates}>
       <section
         id="banner"
         className={sector.style || 'style2'}
-        style={src ? { backgroundImage: `url(${src})` } : undefined}
+        style={
+          bannerImage ? { backgroundImage: `url(${bannerImage})` } : undefined
+        }
       >
         <div className="inner">
           <header className="major">
@@ -43,10 +43,12 @@ const SectorPage = ({ data, pageContext }) => {
             </header>
             <p>{t.sector.ibexList}</p>
             <ul className="ibex-list">
-              {ibex.map((c) => (
-                <li key={c.name}>
-                  {c.name}
-                  {c.note && <small> ({pick(c.note, locale)})</small>}
+              {ibex.map((company) => (
+                <li key={company.name}>
+                  {company.name}
+                  {company.note && (
+                    <small> ({pick(company.note, locale)})</small>
+                  )}
                 </li>
               ))}
             </ul>
@@ -55,11 +57,11 @@ const SectorPage = ({ data, pageContext }) => {
         </section>
         {companies.length > 0 ? (
           <section id="two" className="spotlights">
-            {companies.map((c) => (
+            {companies.map((company) => (
               <CompanyCard
-                key={c.slug}
-                company={c}
-                referral={c.cta.referral ? referrals[c.cta.referral] : null}
+                key={company.slug}
+                company={company}
+                referral={findReferral(data.allReferralsYaml.nodes, company)}
                 locale={locale}
               />
             ))}
@@ -98,11 +100,26 @@ const SectorPage = ({ data, pageContext }) => {
 
 export default SectorPage
 
+const buildCompanyList = (name, companies, locale) => ({
+  '@type': 'ItemList',
+  name,
+  numberOfItems: companies.length,
+  itemListElement: companies.map((company, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Organization',
+      name: company.name,
+      url: company.website,
+      description: pick(company.description, locale),
+    },
+  })),
+})
+
 export const Head = ({ data, pageContext }) => {
   const { locale, alternates } = pageContext
   const t = getDictionary(locale)
   const name = pick(data.sectorsYaml.name, locale)
-  const site = 'https://nomasibex35.com'
   const companies = data.allCompaniesYaml.nodes
   return (
     <Seo
@@ -115,25 +132,9 @@ export const Head = ({ data, pageContext }) => {
       preloadImage={
         data.sectorsYaml.image && getSrc(getImage(data.sectorsYaml.image))
       }
-      jsonLd={
+      mainEntity={
         companies.length > 0
-          ? {
-              '@context': 'https://schema.org',
-              '@type': 'ItemList',
-              name: t.seo.sectorTitle(name),
-              url: `${site}${alternates[locale]}`,
-              numberOfItems: companies.length,
-              itemListElement: companies.map((c, i) => ({
-                '@type': 'ListItem',
-                position: i + 1,
-                item: {
-                  '@type': 'Organization',
-                  name: c.name,
-                  url: c.website,
-                  description: pick(c.description, locale),
-                },
-              })),
-            }
+          ? buildCompanyList(t.seo.sectorTitle(name), companies, locale)
           : undefined
       }
     />

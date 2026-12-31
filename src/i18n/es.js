@@ -1,7 +1,5 @@
 const es = {
-  code: 'es',
   ogLocale: 'es_ES',
-  name: 'Castellano',
   short: 'ES',
   switchTo: 'Català',
   slugs: {
@@ -18,6 +16,7 @@ const es = {
     menu: 'Menú',
     close: 'Cerrar',
     languageLabel: 'Idioma',
+    skipToContent: 'Saltar al contenido',
   },
   home: {
     title: 'No más IBEX 35',
@@ -37,7 +36,6 @@ const es = {
       'Todavía no tenemos alternativas verificadas para este sector. Si conoces una empresa que encaje, propónla y la revisaremos.',
     suggest: 'Sugerir una empresa',
     signup: 'Date de alta',
-    visit: 'Ir a la web',
     affiliate: 'enlace de afiliado',
     affiliateTitle:
       'Si contratas a través de este enlace, No Más IBEX 35 recibe una comisión, pero a ti no te cuesta ni un céntimo más.',
@@ -46,6 +44,7 @@ const es = {
     verified: 'Revisado',
     warning: 'Atención',
     photo: 'Foto',
+    tagsLabel: 'Etiquetas',
     disclaimer:
       'La información de cada empresa sale de fuentes públicas y se revisó en la fecha indicada en su ficha. Puede haber cambiado: compruébala en la web de la empresa antes de contratar. Esto no es asesoramiento financiero ni legal.',
   },
@@ -59,16 +58,6 @@ const es = {
     multinacional: 'Multinacional',
     afiliado: 'Enlace de afiliado',
     publica: 'Empresa pública',
-  },
-  ownership: {
-    cooperativa: 'Cooperativa',
-    pyme: 'Pyme',
-    mutua: 'Mutua',
-    fundacion: 'Fundación',
-    multinacional: 'Multinacional',
-    publica: 'Empresa pública',
-    privada: 'Empresa privada',
-    asociacion: 'Asociación',
   },
   directory: {
     title: 'Todas las empresas',

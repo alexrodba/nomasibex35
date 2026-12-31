@@ -51,3 +51,7 @@
 	@include meta.load-css('layout/footer');
 	@include meta.load-css('layout/wrapper');
 	@include meta.load-css('layout/menu');
+
+// Accessibility. Last, so that it wins over the rules above.
+
+	@include meta.load-css('base/accessibility');

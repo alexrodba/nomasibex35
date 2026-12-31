@@ -1,17 +1,16 @@
+const fs = require('fs')
 const path = require('path')
-
-const LOCALES = ['es', 'ca']
-const DEFAULT_LOCALE = 'es'
-const localizePath = (locale, p) =>
-  locale === DEFAULT_LOCALE ? p : `/${locale}${p}`
-
-// Per-locale slugs for the non-sector pages. Keep in sync with src/i18n/*.js `slugs`.
-const SLUGS = {
-  es: { directory: 'empresas', cookies: 'cookies' },
-  ca: { directory: 'empreses', cookies: 'cookies' },
-}
+const { buildLlmsText } = require('./gatsby/llms')
+const { findContentProblems } = require('./gatsby/validate-content')
+const {
+  getDictionary,
+  LOCALES,
+  localizePath,
+  otherLocale,
+} = require('./src/i18n/index.js')
 
 // Old URLs (2020 site) -> sector key
+// Keep in sync with the sitemap exclusions in gatsby-config.js.
 const LEGACY_PATHS = {
   '/energy/': 'energia',
   '/banking/': 'banca',
@@ -22,8 +21,6 @@ const LEGACY_PATHS = {
   '/tourism/': 'turismo',
   '/others/': 'otros',
 }
-
-const MAX_AGE_DAYS = 365
 
 exports.createSchemaCustomization = ({ actions }) => {
   actions.createTypes(`
@@ -138,123 +135,164 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
   }
   const { sectors, companies, ibex, referrals, pages } = result.data
 
-  validate({ sectors, companies, ibex, referrals }, reporter)
-
-  const sectorPath = (locale, sector) =>
-    localizePath(locale, `/${sector.slug[locale]}/`)
+  reportContentProblems(
+    findContentProblems({
+      sectors: sectors.nodes,
+      companies: companies.nodes,
+      ibexCompanies: ibex.nodes,
+      referrals: referrals.nodes,
+    }),
+    reporter
+  )
 
   for (const locale of LOCALES) {
-    const other = locale === 'es' ? 'ca' : 'es'
-    const alternates = (pathFor) => ({ es: pathFor('es'), ca: pathFor('ca') })
+    createInterfacePages(createPage, locale)
+    createSectorPages(createPage, locale, sectors.nodes)
+  }
+  createTextPages(createPage, pages.nodes)
+  createLegacyRedirects(createPage, sectors.nodes)
+}
 
-    createPage({
-      path: localizePath(locale, '/'),
-      component: path.resolve('./src/templates/home.js'),
-      context: { locale, alternates: alternates((l) => localizePath(l, '/')) },
+exports.onPostBuild = async ({ graphql, reporter }) => {
+  const result = await graphql(`
+    {
+      site {
+        siteMetadata {
+          title
+          siteUrl
+        }
+      }
+      sectors: allSectorsYaml(sort: { order: ASC }) {
+        nodes {
+          slug {
+            es
+            ca
+          }
+          name {
+            es
+            ca
+          }
+        }
+      }
+      pages: allMarkdownRemark(sort: { frontmatter: { slug: ASC } }) {
+        nodes {
+          frontmatter {
+            slug
+            lang
+            hidden
+            title
+            description
+          }
+        }
+      }
+    }
+  `)
+  if (result.errors) {
+    reporter.panicOnBuild('GraphQL query for llms.txt failed', result.errors)
+    return
+  }
+  const { site, sectors, pages } = result.data
+  for (const locale of LOCALES) {
+    const text = buildLlmsText({
+      locale,
+      siteUrl: site.siteMetadata.siteUrl,
+      siteTitle: site.siteMetadata.title,
+      sectors: sectors.nodes,
+      textPages: pages.nodes.map((page) => page.frontmatter),
     })
+    fs.writeFileSync(
+      path.join('public', localizePath(locale, '/llms.txt')),
+      text
+    )
+  }
+}
 
+/** The path of the same page in every language. */
+function buildAlternates(pathFor) {
+  return Object.fromEntries(LOCALES.map((locale) => [locale, pathFor(locale)]))
+}
+
+function sectorPath(locale, sector) {
+  return localizePath(locale, `/${sector.slug[locale]}/`)
+}
+
+/** The pages whose text lives in src/i18n: home, directory and cookies. */
+function createInterfacePages(createPage, locale) {
+  const pathsByTemplate = {
+    home: () => '/',
+    directory: (slugs) => `/${slugs.directory}/`,
+    cookies: (slugs) => `/${slugs.cookies}/`,
+  }
+  for (const [template, pathFor] of Object.entries(pathsByTemplate)) {
+    const alternates = buildAlternates((alternateLocale) =>
+      localizePath(
+        alternateLocale,
+        pathFor(getDictionary(alternateLocale).slugs)
+      )
+    )
     createPage({
-      path: localizePath(locale, `/${SLUGS[locale].directory}/`),
-      component: path.resolve('./src/templates/directory.js'),
+      path: alternates[locale],
+      component: path.resolve(`./src/templates/${template}.js`),
+      context: { locale, alternates },
+    })
+  }
+}
+
+function createSectorPages(createPage, locale, sectors) {
+  for (const sector of sectors) {
+    createPage({
+      path: sectorPath(locale, sector),
+      component: path.resolve('./src/templates/sector.js'),
       context: {
         locale,
-        alternates: alternates((l) =>
-          localizePath(l, `/${SLUGS[l].directory}/`)
+        sectorKey: sector.key,
+        alternates: buildAlternates((alternateLocale) =>
+          sectorPath(alternateLocale, sector)
         ),
       },
     })
-
-    createPage({
-      path: localizePath(locale, `/${SLUGS[locale].cookies}/`),
-      component: path.resolve('./src/templates/cookies.js'),
-      context: {
-        locale,
-        alternates: alternates((l) => localizePath(l, `/${SLUGS[l].cookies}/`)),
-      },
-    })
-
-    for (const sector of sectors.nodes) {
-      createPage({
-        path: sectorPath(locale, sector),
-        component: path.resolve('./src/templates/sector.js'),
-        context: {
-          locale,
-          sectorKey: sector.key,
-          alternates: alternates((l) => sectorPath(l, sector)),
-        },
-      })
-    }
   }
+}
 
-  // Markdown pages: one file per language, linked through frontmatter.alternate (slug in the other language)
-  for (const page of pages.nodes) {
+/** Markdown pages: one file per language, linked through frontmatter.alternate (slug in the other language). */
+function createTextPages(createPage, pages) {
+  for (const page of pages) {
     const { slug, lang, alternate, hidden } = page.frontmatter
     if (!slug || !lang || hidden) continue
-    const other = lang === 'es' ? 'ca' : 'es'
+    const other = otherLocale(lang)
+    const pagePath = localizePath(lang, `/${slug}/`)
     createPage({
-      path: localizePath(lang, `/${slug}/`),
+      path: pagePath,
       component: path.resolve('./src/templates/page.js'),
       context: {
         locale: lang,
         id: page.id,
         alternates: {
-          [lang]: localizePath(lang, `/${slug}/`),
+          [lang]: pagePath,
           [other]: localizePath(other, `/${alternate || slug}/`),
         },
       },
     })
   }
+}
 
-  // Legacy 2020 URLs: tiny pages with meta refresh (GitHub Pages has no server redirects)
-  const byKey = Object.fromEntries(sectors.nodes.map((s) => [s.key, s]))
-  for (const [oldPath, key] of Object.entries(LEGACY_PATHS)) {
-    const sector = byKey[key]
+/** Tiny pages with a meta refresh, because GitHub Pages has no server redirects. */
+function createLegacyRedirects(createPage, sectors) {
+  for (const [legacyPath, sectorKey] of Object.entries(LEGACY_PATHS)) {
+    const sector = sectors.find(({ key }) => key === sectorKey)
     if (!sector) continue
     createPage({
-      path: oldPath,
+      path: legacyPath,
       component: path.resolve('./src/templates/redirect.js'),
       context: { to: sectorPath('es', sector) },
     })
   }
 }
 
-function validate({ sectors, companies, ibex, referrals }, reporter) {
-  const problems = []
-  const sectorKeys = new Set(sectors.nodes.map((s) => s.key))
-  const ibexNames = ibex.nodes.map((n) => n.name.toLowerCase())
-  const referralKeys = new Set(referrals.nodes.map((r) => r.key))
-  const now = Date.now()
-
-  for (const n of ibex.nodes) {
-    if (!sectorKeys.has(n.sector))
-      problems.push(`ibex35.yaml: ${n.name} has unknown sector "${n.sector}"`)
-  }
-  for (const c of companies.nodes) {
-    if (!sectorKeys.has(c.sector))
-      problems.push(`${c.slug}: unknown sector "${c.sector}"`)
-    if (c.owner) {
-      const hit = ibexNames.find((name) => c.owner.toLowerCase().includes(name))
-      if (hit)
-        problems.push(
-          `${c.slug}: parent "${c.owner}" is an IBEX 35 company (${hit}); it cannot be listed`
-        )
-    }
-    if (c.cta.referral && !referralKeys.has(c.cta.referral)) {
-      problems.push(
-        `${c.slug}: referral key "${c.cta.referral}" not found in referrals.yaml`
-      )
-    }
-    const ageDays = (now - new Date(c.lastVerified).getTime()) / 86400000
-    if (!(ageDays <= MAX_AGE_DAYS)) {
-      problems.push(
-        `${c.slug}: lastVerified ${c.lastVerified} is older than ${MAX_AGE_DAYS} days; re-check the company and bump the date`
-      )
-    }
-  }
-
-  if (problems.length) {
-    const msg = `Content validation failed:\n  - ${problems.join('\n  - ')}`
-    if (process.env.NODE_ENV === 'production') reporter.panicOnBuild(msg)
-    else reporter.warn(msg)
-  }
+/** Broken content stops a production build. In development it only warns. */
+function reportContentProblems(problems, reporter) {
+  if (problems.length === 0) return
+  const message = `Content validation failed:\n  - ${problems.join('\n  - ')}`
+  if (process.env.NODE_ENV === 'production') reporter.panicOnBuild(message)
+  else reporter.warn(message)
 }

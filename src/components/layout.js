@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 
 import '@fontsource/source-sans-3/latin-300.css'
 import '@fontsource/source-sans-3/latin-300-italic.css'
@@ -9,40 +9,55 @@ import Header from './Header'
 import Menu from './Menu'
 import Footer from './Footer'
 import ConsentBanner from './ConsentBanner'
-import { DEFAULT_LOCALE } from '../i18n'
+import { DEFAULT_LOCALE, getDictionary } from '../i18n'
 
 const Layout = ({ children, locale = DEFAULT_LOCALE, alternates }) => {
-  const [isMenuVisible, setMenuVisible] = useState(false)
-  const [loading, setLoading] = useState('is-loading')
+  const [isMenuVisible, setIsMenuVisible] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+  const menuButtonRef = useRef(null)
+  const wasMenuVisibleRef = useRef(false)
 
   useEffect(() => {
     // Let the first paint happen with the "is-loading" class so the banner
     // transitions in, then remove it.
-    const id = window.requestAnimationFrame(() => setLoading(''))
+    const id = window.requestAnimationFrame(() => setIsLoading(false))
     return () => window.cancelAnimationFrame(id)
   }, [])
 
-  const toggleMenu = () => setMenuVisible((v) => !v)
+  useEffect(() => {
+    // Only possible once the page behind the menu is no longer inert.
+    if (wasMenuVisibleRef.current && !isMenuVisible) {
+      menuButtonRef.current.focus()
+    }
+    wasMenuVisibleRef.current = isMenuVisible
+  }, [isMenuVisible])
+
+  const openMenu = () => setIsMenuVisible(true)
+  const closeMenu = useCallback(() => setIsMenuVisible(false), [])
 
   return (
     <div
-      className={`body ${loading} ${isMenuVisible ? 'is-menu-visible' : ''}`}
+      className={`body ${isLoading ? 'is-loading' : ''} ${isMenuVisible ? 'is-menu-visible' : ''}`}
     >
-      <div id="wrapper">
+      <a href="#content" className="skip-link" inert={isMenuVisible}>
+        {getDictionary(locale).nav.skipToContent}
+      </a>
+      {/* Before the page, so that keyboard and screen reader users meet it first. */}
+      <ConsentBanner locale={locale} inert={isMenuVisible} />
+      <div id="wrapper" inert={isMenuVisible}>
         <Header
           locale={locale}
           alternates={alternates}
-          onToggleMenu={toggleMenu}
+          isMenuVisible={isMenuVisible}
+          onOpenMenu={openMenu}
+          menuButtonRef={menuButtonRef}
         />
-        {children}
+        <main id="content" tabIndex={-1}>
+          {children}
+        </main>
         <Footer locale={locale} />
       </div>
-      <Menu
-        locale={locale}
-        onToggleMenu={toggleMenu}
-        isVisible={isMenuVisible}
-      />
-      <ConsentBanner locale={locale} />
+      <Menu locale={locale} isVisible={isMenuVisible} onClose={closeMenu} />
     </div>
   )
 }

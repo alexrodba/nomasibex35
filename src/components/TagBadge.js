@@ -7,7 +7,7 @@ const TagBadge = ({ tag, locale }) => {
 }
 
 export const TagList = ({ tags = [], affiliate = false, locale }) => (
-  <ul className="tags" aria-label="Etiquetas">
+  <ul className="tags" aria-label={getDictionary(locale).sector.tagsLabel}>
     {tags.map((tag) => (
       <li key={tag}>
         <TagBadge tag={tag} locale={locale} />

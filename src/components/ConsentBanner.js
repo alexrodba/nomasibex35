@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState, useSyncExternalStore } from 'react'
 import { Link } from 'gatsby'
 import {
   DENIED,
@@ -11,28 +11,34 @@ import { getDictionary, localizePath } from '../i18n'
 
 const GA4_ID = process.env.GATSBY_GA4_ID || ''
 
-const ConsentBanner = ({ locale }) => {
+// The stored choice only changes through this banner, or on a page that reloads.
+const subscribeToNothing = () => () => {}
+const hasNoStoredChoice = () => !getStoredConsent()
+// The built HTML never includes the banner: only the browser knows the choice.
+const hasNoStoredChoiceOnServer = () => false
+
+const ConsentBanner = ({ locale, inert }) => {
   const t = getDictionary(locale)
-  const [visible, setVisible] = useState(false)
+  const [isDecided, setIsDecided] = useState(false)
+  const isChoicePending = useSyncExternalStore(
+    subscribeToNothing,
+    hasNoStoredChoice,
+    hasNoStoredChoiceOnServer
+  )
 
-  useEffect(() => {
-    if (GA4_ID && !getStoredConsent()) setVisible(true)
-  }, [])
-
-  if (!visible) return null
+  if (!GA4_ID || isDecided || !isChoicePending) return null
 
   const decide = (value) => {
     storeConsent(value)
-    setVisible(false)
+    setIsDecided(true)
     if (value === GRANTED) loadAnalytics(GA4_ID)
   }
 
   return (
-    <div
+    <section
       className="consent-banner"
-      role="dialog"
-      aria-live="polite"
       aria-label={t.consent.label}
+      inert={inert}
     >
       <p>
         {t.consent.text}{' '}
@@ -61,7 +67,7 @@ const ConsentBanner = ({ locale }) => {
           </button>
         </li>
       </ul>
-    </div>
+    </section>
   )
 }
 
