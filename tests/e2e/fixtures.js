@@ -5,7 +5,7 @@ import { test as base } from '@playwright/test'
  * server are cancelled and recorded, so no test ever reaches the internet.
  */
 export const test = base.extend({
-  externalRequests: async ({ page, baseURL }, use) => {
+  externalRequests: [async ({ page, baseURL }, use) => {
     const externalRequests = []
     await page.route(
       (url) => url.origin !== baseURL,
@@ -15,7 +15,7 @@ export const test = base.extend({
       }
     )
     await use(externalRequests)
-  },
+  }, { auto: true }],
 })
 
 export { expect } from '@playwright/test'

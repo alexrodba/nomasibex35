@@ -35,7 +35,7 @@ paths:
 ## Styles
 
 - Colours, sizes and durations come from `src/assets/scss/libs/_vars.scss`. The design is based on the Forty template and is not up for redesign.
-- Movement only happens when the visitor has not asked for reduced motion.
+- New transitions and animations that move things respect `prefers-reduced-motion`.
 
 ## Template credit
 
