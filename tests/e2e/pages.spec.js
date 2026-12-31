@@ -57,6 +57,22 @@ test('links from the footer to the page about the project', async ({
   ).toBeVisible()
 })
 
+test('leaves the footer links within reach while the cookie banner shows', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await expect(
+    page.getByRole('region', { name: 'Aviso de cookies' })
+  ).toBeVisible()
+
+  await page
+    .getByRole('contentinfo')
+    .getByRole('link', { name: 'Sobre el proyecto' })
+    .click()
+
+  await expect(page).toHaveURL('/sobre/')
+})
+
 for (const hiddenPath of [
   '/transparencia/',
   '/ca/transparencia/',
