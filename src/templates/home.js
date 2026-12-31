@@ -25,7 +25,7 @@ const SectorTile = ({ sector, companyCount, locale }) => {
         </h2>
         <p>
           {pick(sector.tagline, locale)}
-          {companyCount > 0 && <span className="count"> · {companyCount}</span>}
+          {companyCount > 0 && ` · ${companyCount}`}
         </p>
       </header>
       {/* Makes the whole tile clickable. The heading already has this link. */}
