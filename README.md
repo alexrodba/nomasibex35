@@ -32,8 +32,8 @@ mise run dev     # http://localhost:8000
 Al hacer commit se revisa el código JavaScript modificado y al hacer push se lanzan las pruebas unitarias.
 Sin mise también funciona: con la versión de Node de `.nvmrc`, `npm ci` y los scripts de `package.json`.
 
-Analytics (GA4) solo se carga si existe la variable `GATSBY_GA4_ID` y el visitante acepta
-las cookies. En local no hace falta definirla; para probarla, copia `.env.example` como `.env`.
+Cloudflare Web Analytics solo se carga si existe la variable `GATSBY_CLOUDFLARE_TOKEN` y el
+visitante lo acepta. En local no hace falta definirla; para probarla, copia `.env.example` como `.env`.
 
 ## Despliegue
 

@@ -156,7 +156,7 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
 
 exports.onPostBuild = async ({ graphql, reporter }) => {
   addPolicyToPages(path.join(__dirname, 'public'), {
-    usesAnalytics: Boolean(process.env.GATSBY_GA4_ID),
+    usesAnalytics: Boolean(process.env.GATSBY_CLOUDFLARE_TOKEN),
   })
 
   const result = await graphql(`

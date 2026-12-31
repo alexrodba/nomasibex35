@@ -40,4 +40,4 @@ Quan hi hagi ingressos, es destinaran primer a cobrir el domini i la resta es re
 
 ## Dades
 
-No recollim dades personals. L'únic servei de tercers és Google Analytics, que només es carrega si ho acceptes (vegeu la [política de galetes](/ca/cookies/)).
+No et demanem dades personals. L'únic servei de mesura és Cloudflare Web Analytics, que només es carrega si ho acceptes (vegeu la [política de galetes](/ca/cookies/)).

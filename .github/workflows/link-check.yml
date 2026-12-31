@@ -41,7 +41,6 @@ jobs:
             --timeout 30
             --retry-wait-time 5
             --exclude '^https?://(www\.)?nomasibex35\.com'
-            --exclude '^https?://(www\.)?googletagmanager\.com'
             --exclude '^https?://github\.com/alexrodba/nomasibex35/issues/new'
             --exclude '^https?://ui\.awin\.com'
             --exclude '^https?://(www\.)?backmarket\.es'

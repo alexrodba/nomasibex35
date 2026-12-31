@@ -11,7 +11,7 @@ test.describe('addPolicy', () => {
     expect(protectedHtml).toContain(
       "script-src 'self' 'sha256-bhHHL3z2vDgxUt0W3dWQOrprscmda2Y5pLsLg4GF+pI=';"
     )
-    expect(protectedHtml).not.toContain('google')
+    expect(protectedHtml).not.toContain('cloudflare')
   })
 
   test('comes right after the charset, before any script', () => {
@@ -24,16 +24,16 @@ test.describe('addPolicy', () => {
     )
   })
 
-  test('allows Google Analytics only when the site uses it', () => {
+  test('allows Cloudflare Web Analytics only when the site uses it', () => {
     const html = '<head><meta charSet="utf-8"/></head>'
 
     const protectedHtml = addPolicy(html, { usesAnalytics: true })
 
     expect(protectedHtml).toContain(
-      "script-src 'self' https://*.googletagmanager.com;"
+      "script-src 'self' https://static.cloudflareinsights.com/beacon.min.js;"
     )
     expect(protectedHtml).toContain(
-      "connect-src 'self' https://*.google-analytics.com https://*.google.com https://*.googletagmanager.com;"
+      "connect-src 'self' https://cloudflareinsights.com;"
     )
   })
 

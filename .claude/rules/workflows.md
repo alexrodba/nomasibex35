@@ -12,6 +12,6 @@ paths:
 - Actions are pinned to a full commit, with the version in a comment. Dependabot updates both.
 - Workflows call `package.json` scripts, never mise. A mise task wraps the same script.
 - Every workflow reads the Node version from `.nvmrc`. It is an exact version: bump it there and nowhere else.
-- `ci.yml` runs on pull requests, never publishes and needs no secrets. Its analytics ID is made up, in the `build:e2e` script.
+- `ci.yml` runs on pull requests, never publishes and needs no secrets. Its analytics token is made up, in the `build:e2e` script.
 - `content-reminders.yml` calls `scripts/stale-companies.js` directly and counts its lines that start with `- `. Keep that output format.
 - `link-check.yml` reads the HTML in `public/`. Comments inside its `args` block would cut the command short.

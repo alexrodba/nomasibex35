@@ -6,7 +6,7 @@ idiomatic_version_file_enable_tools = ["node"]
 lefthook = "2.3.3"
 
 [env]
-# Optional: only needed to try Google Analytics locally. See .env.example.
+# Optional: only needed to try Cloudflare Web Analytics locally. See .env.example.
 _.file = ".env"
 
 [tasks.setup]
@@ -42,7 +42,7 @@ description = "Run the unit tests: no build, no browser, in seconds"
 run = "npm run test"
 
 [tasks.e2e]
-description = "Build the site with a made-up analytics ID and run the browser tests on it"
+description = "Build the site with a made-up analytics token and run the browser tests on it"
 run = ["npm run build:e2e", "npm run e2e"]
 
 [tasks.build]

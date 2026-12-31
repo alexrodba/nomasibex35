@@ -32,7 +32,7 @@
     "develop": "gatsby develop",
     "lint": "eslint .",
     "test": "playwright test --config playwright.unit.config.mjs",
-    "build:e2e": "GATSBY_GA4_ID=G-E2ETEST000 gatsby build",
+    "build:e2e": "GATSBY_CLOUDFLARE_TOKEN=e2e-test-token gatsby build",
     "e2e": "playwright test",
     "clean": "gatsby clean",
     "serve": "gatsby serve",

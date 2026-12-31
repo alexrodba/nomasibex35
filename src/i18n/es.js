@@ -75,7 +75,7 @@ const es = {
     design: 'Diseño',
   },
   consent: {
-    text: 'Usamos Google Analytics para saber qué secciones se visitan más. Solo se activa si aceptas.',
+    text: 'Usamos Cloudflare Web Analytics, que no instala cookies, para saber qué secciones se visitan más. Solo se activa si aceptas.',
     more: 'Más información',
     accept: 'Aceptar',
     reject: 'Rechazar',
@@ -83,12 +83,13 @@ const es = {
   },
   cookies: {
     title: 'Política de cookies',
-    description: 'Qué cookies usa No Más IBEX 35 y cómo cambiar tu elección.',
-    p1: 'Este sitio no usa cookies propias. Si aceptas el aviso que aparece en tu primera visita, cargamos Google Analytics 4, que instala cookies de medición (_ga, _ga_*) para contar visitas de forma agregada y con la IP anonimizada. Si lo rechazas, no se carga nada de Google y no se instala ninguna cookie.',
+    description: 'Cómo mide las visitas No Más IBEX 35, sin cookies, y cómo cambiar tu elección.',
+    p1: 'Este sitio no usa cookies. Si aceptas el aviso que aparece en tu primera visita, cargamos Cloudflare Web Analytics para contar visitas de forma agregada. Tu navegador envía a Cloudflare la página que visitas, la página de la que vienes, datos técnicos del navegador y del sistema operativo y tiempos de carga; como en cualquier conexión, Cloudflare recibe también tu dirección IP. Según Cloudflare, el servicio no usa cookies ni almacenamiento local y no identifica a los visitantes. Cloudflare es una empresa de Estados Unidos y puede tratar los datos fuera de la Unión Europea. Si lo rechazas, no se carga nada de Cloudflare.',
     p2: 'Tu elección se guarda en el almacenamiento local de tu navegador para no volver a preguntarte. Puedes cambiarla aquí:',
     withdraw: 'Retirar el consentimiento',
     askAgain: 'Volver a preguntar',
-    p3: 'Los enlaces a empresas externas pueden llevar parámetros de afiliación; al hacer clic sales de este sitio y se aplican las políticas de la empresa de destino.',
+    p3: 'Antes usábamos Google Analytics. Si nos visitaste entonces, al volver a entrar borramos de tu navegador sus cookies (_ga y _ga_*) y la elección que guardaste sobre ellas.',
+    p4: 'Los enlaces a empresas externas pueden llevar parámetros de afiliación; al hacer clic sales de este sitio y se aplican las políticas de la empresa de destino.',
   },
   notFound: {
     title: 'Página no encontrada',

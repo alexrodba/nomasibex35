@@ -6,10 +6,9 @@ const POLICY_TAG = /<meta http-equiv="Content-Security-Policy"[^>]*>/g
 const CHARSET_TAG = /<meta charset="utf-8"\s*\/?>/i
 const SCRIPT = /<script([^>]*)>([\s\S]*?)<\/script>/g
 
-// The hosts Google documents for Analytics 4 without advertising features.
-const TAG_MANAGER = 'https://*.googletagmanager.com'
-const ANALYTICS = 'https://*.google-analytics.com'
-const GOOGLE = 'https://*.google.com'
+// The addresses Cloudflare documents for Web Analytics.
+const ANALYTICS_SCRIPT = 'https://static.cloudflareinsights.com/beacon.min.js'
+const ANALYTICS_COLLECTOR = 'https://cloudflareinsights.com'
 
 function hashInlineScripts(html) {
   const hashes = Array.from(html.matchAll(SCRIPT))
@@ -22,22 +21,19 @@ function hashInlineScripts(html) {
 }
 
 function buildPolicy(html, usesAnalytics) {
-  const analytics = (...hosts) => (usesAnalytics ? hosts : [])
+  const analytics = (address) => (usesAnalytics ? [address] : [])
   const directives = {
     'default-src': ["'self'"],
     'script-src': [
       "'self'",
       ...hashInlineScripts(html),
-      ...analytics(TAG_MANAGER),
+      ...analytics(ANALYTICS_SCRIPT),
     ],
     // Gatsby and its images write inline styles into the HTML.
     'style-src': ["'self'", "'unsafe-inline'"],
-    'img-src': ["'self'", 'data:', ...analytics(ANALYTICS, TAG_MANAGER)],
+    'img-src': ["'self'", 'data:'],
     'font-src': ["'self'", 'data:'],
-    'connect-src': [
-      "'self'",
-      ...analytics(ANALYTICS, GOOGLE, TAG_MANAGER),
-    ],
+    'connect-src': ["'self'", ...analytics(ANALYTICS_COLLECTOR)],
     'object-src': ["'none'"],
     'base-uri': ["'self'"],
     'form-action': ["'self'"],

@@ -1,18 +1,16 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { trackEvent } from '../lib/analytics'
 import { isApprovedReferral } from '../lib/referrals'
 import { withUtm } from '../lib/utm'
 import { getDictionary } from '../i18n'
 
 /**
  * Outbound CTA. When `referral` is an approved programme, the link is marked
- * as sponsored, labelled as an affiliate link (LSSI art. 20) and tracked.
+ * as sponsored and labelled as an affiliate link (LSSI art. 20).
  */
 const AffiliateLink = ({
   href,
   referral,
-  company,
   sector,
   locale,
   page = 'sector',
@@ -24,12 +22,6 @@ const AffiliateLink = ({
   const url = isAffiliate
     ? referral.url
     : withUtm(href, { campaign: sector, page, placement: 'cta', locale })
-  const onClick = () =>
-    trackEvent(isAffiliate ? 'affiliate_click' : 'outbound_click', {
-      company,
-      sector,
-      programme: isAffiliate ? referral.key : undefined,
-    })
   return (
     <>
       <a
@@ -39,7 +31,6 @@ const AffiliateLink = ({
         rel={
           isAffiliate ? 'sponsored nofollow noopener' : 'noopener noreferrer'
         }
-        onClick={onClick}
         title={isAffiliate ? t.sector.affiliateTitle : undefined}
       >
         {children}
@@ -60,7 +51,6 @@ AffiliateLink.propTypes = {
     status: PropTypes.string,
     url: PropTypes.string,
   }),
-  company: PropTypes.string,
   sector: PropTypes.string,
   locale: PropTypes.string.isRequired,
   page: PropTypes.oneOf(['sector', 'directory']),

@@ -9,7 +9,7 @@ paths:
 Tests are documentation. Prefer readable over clever.
 
 - Playwright runs everything. `tests/unit/` imports the source directly, with no build and no browser. `tests/e2e/` visits the built site in `public/`, on a desktop and a mobile screen.
-- `mise run e2e` builds the site with a made-up analytics ID first. Without an ID the consent banner never appears.
+- `mise run e2e` builds the site with a made-up analytics token first. Without a token the consent banner never appears.
 - Import `test` and `expect` from `tests/e2e/fixtures.js` in browser tests.
 - No test reaches the internet, and none clicks a link to a listed company.
 - Write each test as three blocks separated by a blank line: Arrange, Act, Assert.

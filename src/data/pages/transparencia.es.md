@@ -40,4 +40,4 @@ Cuando haya ingresos, se destinarán primero a cubrir el dominio y el resto se r
 
 ## Datos
 
-No recogemos datos personales. El único servicio de terceros es Google Analytics, que solo se carga si lo aceptas (ver la [política de cookies](/cookies/)).
+No te pedimos datos personales. El único servicio de medición es Cloudflare Web Analytics, que solo se carga si lo aceptas (ver la [política de cookies](/cookies/)).

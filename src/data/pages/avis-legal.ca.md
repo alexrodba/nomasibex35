@@ -28,7 +28,7 @@ El codi del lloc es publica sota llicència MIT i els textos sota Creative Commo
 
 ## Protecció de dades
 
-No es recullen dades personals. L'únic tractament és la mesura d'audiència amb Google Analytics, que només s'activa amb el teu consentiment; consulta la [política de galetes](/ca/cookies/).
+No et demanem dades personals. L'únic tractament que fem és la mesura d'audiència amb Cloudflare Web Analytics, que només s'activa amb el teu consentiment; consulta la [política de galetes](/ca/cookies/).
 
 ## Legislació
 

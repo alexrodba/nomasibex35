@@ -44,6 +44,7 @@ const CookiesPage = ({ pageContext }) => {
               </li>
             </ul>
             <p>{t.cookies.p3}</p>
+            <p>{t.cookies.p4}</p>
           </div>
         </section>
       </div>

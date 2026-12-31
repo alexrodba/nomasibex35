@@ -67,7 +67,7 @@ test.describe('buildLlmsText', () => {
       '- [Todas las empresas](https://sitio.example/empresas/): Cada empresa lleva etiquetas para que juzgues por ti mismo: cooperativa, banca ética, renovable, local o multinacional. Las que tienen enlace de afiliado lo indican.',
       '- [Bicicletas](https://sitio.example/bicicletas/): Empresas del IBEX 35 en bicicletas y las alternativas que proponemos.',
       '- [Sobre el proyecto](https://sitio.example/sobre/): Quién hay detrás.',
-      '- [Política de cookies](https://sitio.example/cookies/): Qué cookies usa No Más IBEX 35 y cómo cambiar tu elección.',
+      '- [Política de cookies](https://sitio.example/cookies/): Cómo mide las visitas No Más IBEX 35, sin cookies, y cómo cambiar tu elección.',
     ])
   })
 
@@ -86,7 +86,7 @@ test.describe('buildLlmsText', () => {
       "- [Totes les empreses](https://sitio.example/ca/empreses/): Cada empresa porta etiquetes perquè jutgis tu mateix: cooperativa, banca ètica, renovable, local o multinacional. Les que tenen enllaç d'afiliat ho indiquen.",
       "- [Bicicletes](https://sitio.example/ca/bicicletes/): Empreses de l'IBEX 35 en bicicletes i les alternatives que proposem.",
       '- [Sobre el projecte](https://sitio.example/ca/sobre/): Qui hi ha al darrere.',
-      '- [Política de galetes](https://sitio.example/ca/cookies/): Quines galetes fa servir No Más IBEX 35 i com canviar la teva elecció.',
+      '- [Política de galetes](https://sitio.example/ca/cookies/): Com mesura les visites No Más IBEX 35, sense galetes, i com canviar la teva elecció.',
     ])
   })
 

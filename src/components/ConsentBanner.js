@@ -9,7 +9,7 @@ import {
 } from '../lib/analytics'
 import { getDictionary, localizePath } from '../i18n'
 
-const GA4_ID = process.env.GATSBY_GA4_ID || ''
+const SITE_TOKEN = process.env.GATSBY_CLOUDFLARE_TOKEN || ''
 
 // The stored choice only changes through this banner, or on a page that reloads.
 const subscribeToNothing = () => () => {}
@@ -26,12 +26,12 @@ const ConsentBanner = ({ locale, inert }) => {
     hasNoStoredChoiceOnServer
   )
 
-  if (!GA4_ID || isDecided || !isChoicePending) return null
+  if (!SITE_TOKEN || isDecided || !isChoicePending) return null
 
   const decide = (value) => {
     storeConsent(value)
     setIsDecided(true)
-    if (value === GRANTED) loadAnalytics(GA4_ID)
+    if (value === GRANTED) loadAnalytics(SITE_TOKEN)
   }
 
   return (

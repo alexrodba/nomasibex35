@@ -7,7 +7,7 @@ const origin = `http://localhost:${port}`
 /**
  * Browser tests run against the built site in public/, so what is tested is
  * what gets published. Build it first with `npm run build:e2e`, which sets a
- * made-up analytics ID: without one the consent banner never appears.
+ * made-up analytics token: without one the consent banner never appears.
  */
 export default defineConfig({
   testDir: './tests/e2e',
