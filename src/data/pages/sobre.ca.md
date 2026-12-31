@@ -34,7 +34,7 @@ Cada fitxa indica qui n'és el propietari i quan la vam revisar per última vega
 
 ## Qui hi ha al darrere
 
-És un projecte de l'Àlex Rodríguez Bacardit i de codi obert. Tot el contingut i el codi són a [GitHub](https://github.com/alexrodba/nomasibex35): pots proposar empreses, corregir dades o enviar canvis directament.
+És un projecte de codi obert. Tot el contingut i el codi són a [GitHub](https://github.com/alexrodba/nomasibex35): pots proposar empreses, corregir dades o enviar canvis directament.
 
 El codi en sí no té massa valor, i fa servir un framework en desús, Gatsby, però com es tracta d'un espai web informacional, s'ha decidit mantenir l'estructura i la tecnologia original per estalviar esforços i concentrar-los en la part de les empreses, i no en reescriure codi, gastant tokens a raig, pel simple fet d'usar la tecnologia més de moda en cada moment.
 

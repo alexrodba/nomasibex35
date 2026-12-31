@@ -2,8 +2,6 @@ module.exports = {
   siteMetadata: {
     title: 'No Más IBEX 35',
     siteUrl: 'https://nomasibex35.com',
-    description:
-      'No Más IBEX 35 es un sitio web sin ánimo de lucro que proporciona información pública a quien quiera encontrar otras opciones a las empresas listadas en el IBEX 35. Algunos de los enlaces a las empresas alternativas son de afiliación y reportan unos ingresos a No Más IBEX 35. Usaremos estos ingresos para cubrir los gastos básicos de este sitio web y el resto lo donaremos a beneficencia.',
     defaultLang: 'es',
     languages: ['es', 'ca'],
     repository: 'https://github.com/alexrodba/nomasibex35',

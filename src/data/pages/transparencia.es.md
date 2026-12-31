@@ -36,7 +36,7 @@ Tener o no programa de afiliación **no influye** en qué empresas aparecen ni e
 | Alojamiento (GitHub Pages) | 0 € |
 | Ingresos por afiliación | 0 € |
 
-Cuando haya ingresos, se destinarán primero a cubrir el dominio y el resto se donará a una entidad sin ánimo de lucro que anunciaremos aquí.
+Cuando haya ingresos, se destinarán primero a cubrir el dominio y el resto se reinvertirá en publicidad del proyecto para llegar a más gente.
 
 ## Datos
 
