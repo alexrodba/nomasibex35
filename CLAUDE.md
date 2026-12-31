@@ -14,11 +14,11 @@ The live site https://nomasibex35.com: a non-profit, open-source list of alterna
 ## Layout
 
 - `src/data/`: the content. `companies/*.yaml` has one file per company, `sectors.yaml`, `ibex35.yaml` and `referrals.yaml` the rest, and `pages/*.md` the text pages in each language.
-- `src/i18n/`: interface texts in `es.js` and `ca.js`, plus the path helpers.
+- `src/i18n/`: interface texts in `es.js` and `ca.js`, plus the path helpers. `gatsby-node.js` loads them too, so imports there need the file extension.
 - `src/templates/`: one file per kind of page. `src/pages/404.js` is the only page Gatsby finds by itself.
-- `src/components/` and `src/lib/`: shared components, and the analytics and UTM code.
+- `src/components/` and `src/lib/`: shared components, and the analytics, UTM, referral and structured data code.
 - `src/assets/scss/`: the styles, based on the Forty template.
-- `gatsby-node.js`: creates every page in both languages and stops the build when the content breaks a rule.
+- `gatsby-node.js`: creates every page in both languages, and `llms.txt`. `gatsby/` holds the content checks that stop the build and the text of `llms.txt`.
 - `static/`: files published exactly as they are.
 - `scripts/`: maintenance tools run by hand or by a workflow.
 - `tests/unit/` and `tests/e2e/`: Playwright tests of the source and of the built site.
