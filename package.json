@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "author": "No Más IBEX 35",
   "dependencies": {
-    "@fontsource/source-sans-3": "^5.3.1",
+    "@fontsource/source-sans-3": "^6.0.1",
     "gatsby": "^5.16.1",
     "gatsby-plugin-image": "^3.16.0",
     "gatsby-plugin-manifest": "^5.16.0",
@@ -16,9 +16,9 @@
     "gatsby-transformer-sharp": "^5.16.0",
     "gatsby-transformer-yaml": "^5.16.0",
     "prop-types": "^15.8.1",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "sass": "^1.105.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sass": "^2.3.0"
   },
   "keywords": [
     "ibex35",
@@ -50,8 +50,8 @@
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",
-    "js-yaml": "^5.4.3",
-    "typescript": "^5.9.3"
+    "js-yaml": "^5.6.2",
+    "typescript": "^7.1.2"
   },
   "repository": {
     "type": "git",
